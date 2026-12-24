@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Pretendard';src:url('file:///workspace/mizi-lab/ep01/build/Pretendard-Medium.otf') format('opentype');font-weight:500}
+@font-face{font-family:'Pretendard';src:url('file:///workspace/mizi-lab/ep01/build/Pretendard-Bold.otf') format('opentype');font-weight:700}
+@font-face{font-family:'Pretendard';src:url('file:///workspace/mizi-lab/ep01/build/Pretendard-ExtraBold.otf') format('opentype');font-weight:800}
+@font-face{font-family:'Pretendard';src:url('file:///workspace/mizi-lab/ep01/build/Pretendard-Black.otf') format('opentype');font-weight:900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:'Pretendard';background:#F8F6F1;color:#1C1917;position:relative}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(circle at 88% 10%, rgba(217,107,39,.16), transparent 46%),
+  radial-gradient(circle at 6% 100%, rgba(28,25,23,.07), transparent 40%)}
+.wrap{position:relative;display:flex;height:100%;padding:64px 72px 54px}
+.left{flex:1;display:flex;flex-direction:column;min-width:0}
+.brand{display:flex;align-items:center;gap:18px}
+.mark{width:84px;height:84px;border-radius:22px;background:#1C1917;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 14px 34px rgba(28,25,23,.22)}
+.mark .w{color:#F8F6F1;font-weight:800;font-size:50px;line-height:52px;letter-spacing:-.04em}
+.mark .bar{width:26px;height:5.5px;border-radius:99px;background:#D96B27}
+.bname b{display:block;font-size:34px;font-weight:900;letter-spacing:-.04em;line-height:1.1}
+.bname span{display:block;font-size:15px;font-weight:700;color:#78716C;letter-spacing:.18em;margin-top:5px}
+.head{margin-top:46px;font-size:67px;font-weight:900;line-height:1.16;letter-spacing:-.05em;word-break:keep-all}
+.head em{font-style:normal;color:#C95F1E}
+.sub{margin-top:22px;font-size:23px;font-weight:700;color:#57534E;letter-spacing:-.03em}
+.chips{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+.chip{font-size:17px;font-weight:700;padding:10px 16px;border-radius:999px;background:#FFFFFF;border:1px solid #EAE5DC;color:#44403C}
+.chip.dark{background:#1C1917;color:#F8F6F1;border-color:#1C1917}
+.chip.terra{background:#FBEDE2;color:#B8501A;border-color:#F3D6C0}
+.right{width:430px;flex:none;display:flex;align-items:center;justify-content:center}
+.card{width:400px;background:#FFFFFF;border:1px solid #EAE5DC;border-radius:30px;padding:26px 26px 22px;box-shadow:0 30px 70px rgba(28,25,23,.13)}
+.card .lbl{font-size:13px;font-weight:700;color:#78716C;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.card .lbl i{font-style:normal;background:#FBEDE2;color:#C95F1E;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.top{display:flex;align-items:center;gap:18px;padding-bottom:18px;border-bottom:1px solid #F1EDE6}
+.gauge{position:relative;width:112px;height:112px;flex:none}
+.gauge svg{transform:rotate(-90deg)}
+.gauge b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:27px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.gauge b small{font-size:10.5px;font-weight:700;color:#78716C;letter-spacing:0;margin-top:1px}
+.top .t b{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.top .t span{display:block;font-size:13px;color:#78716C;font-weight:600;margin-top:4px}
+.top .t em{display:inline-block;font-style:normal;margin-top:9px;font-size:12px;font-weight:800;padding:4px 9px;border-radius:8px;background:#FDE8EC;color:#E11D48}
+.row{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #F1EDE6}
+.row:last-child{border-bottom:none;padding-bottom:4px}
+.row .nm{flex:1;min-width:0;font-size:15.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .bar{width:112px;height:9px;border-radius:99px;background:#EFEAE1;overflow:hidden;flex:none}
+.row .bar i{display:block;height:100%;border-radius:99px}
+.row .pct{width:52px;text-align:right;font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums;flex:none}
+.g b{color:#16A34A}.g i{background:#16A34A}
+.a b{color:#D97706}.a i{background:#D97706}
+.r b{color:#E11D48}.r i{background:#E11D48}
+.url{position:absolute;left:72px;bottom:16px;font-size:13px;font-weight:700;color:#A8A29A;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <div class="left">
+    <div class="brand">
+      <div class="mark"><span class="w">₩</span><span class="bar"></span></div>
+      <div class="bname"><b>원가노트</b><span>COSTNOTE</span></div>
+    </div>
+    <div class="head">발주·레시피만 넣으면<br><em>원가율 끝.</em></div>
+    <div class="sub">카페 · 식당 · 베이커리 · 주점 · 공방 전업종</div>
+    <div class="chips">
+      <span class="chip dark">무료</span>
+      <span class="chip">오프라인 동작</span>
+      <span class="chip">서버 전송 없음</span>
+      <span class="chip terra">엑셀 양식 내장</span>
+    </div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <div class="lbl"><span>메뉴별 진단</span><i>목표 25%</i></div>
+      <div class="top">
+        <div class="gauge">
+          <svg width="112" height="112" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#EFEAE1" stroke-width="12"></circle>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#C95F1E" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="25.8 100"></circle>
+          </svg>
+          <b>25.8%<small>평균 원가율</small></b>
+        </div>
+        <div class="t"><b>5개 메뉴 진단</b><span>개당 마진까지 한눈에</span><em>딸기라떼 46.9% · 위험</em></div>
+      </div>
+      <div class="row g"><span class="nm">아메리카노</span><span class="bar"><i style="width:13.8%"></i></span><b class="pct">13.8%</b></div>
+      <div class="row g"><span class="nm">카페라떼</span><span class="bar"><i style="width:19.2%"></i></span><b class="pct">19.2%</b></div>
+      <div class="row a"><span class="nm">바닐라라떼</span><span class="bar"><i style="width:42%"></i></span><b class="pct">28.4%</b></div>
+      <div class="row r"><span class="nm">딸기라떼</span><span class="bar"><i style="width:70%"></i></span><b class="pct">46.9%</b></div>
+    </div>
+  </div>
+</div>
+<div class="url">costnote.vercel.app</div>
+</body>
+</html>

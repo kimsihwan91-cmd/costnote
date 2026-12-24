@@ -1,0 +1,6 @@
+_tmp/
+_icon_preview.png
+_icon_font_cmp.png
+__pycache__/
+.DS_Store
+.vercel/

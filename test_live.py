@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """원가노트(CostNote) PWA · 라이브(또는 로컬) E2E 검증
-   사용: python3 test_live.py --base https://costnote.vercel.app [--shots /workspace/downloads]
+   사용: python3 test_live.py --base https://costnote-theta.vercel.app [--shots /workspace/downloads]
    - HTTP 자산 확인은 별도 curl 로, 여기서는 브라우저 동작·콘솔·오버플로·다운로드·업로드·PWA
 """
 import os, sys, json, time, argparse, threading, functools, http.server, socketserver

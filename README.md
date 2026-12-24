@@ -3,7 +3,7 @@
 발주·레시피만 넣으면 원가율 끝. 카페·식당·베이커리·주점·공방 전업종 원가율·마진 자동 계산.
 무료 · 오프라인 · 서버 전송 없음 (모든 계산·저장은 브라우저 localStorage).
 
-- 라이브: https://costnote.vercel.app
+- 라이브: https://costnote-theta.vercel.app
 - 설치형 PWA (홈 화면에 추가 → 앱처럼 standalone 실행)
 - 표준 양식 4종(정적 URL):
   - `/templates/order-template.xlsx` · `/templates/order-template.csv`
@@ -24,4 +24,4 @@
 - `build_icons.py` — 아이콘 PNG·favicon.svg 생성 (PIL + Pretendard ExtraBold)
 - `og.html` + `build_og.py` — og.png 렌더 (Playwright)
 - `patch_index.py` — 원본 `costnote-final.html` → `index.html` 패치 (`COSTNOTE_SITE` 로 도메인 교체)
-- `test_live.py` — 라이브 E2E (`python3 test_live.py --base https://costnote.vercel.app`)
+- `test_live.py` — 라이브 E2E (`python3 test_live.py --base https://costnote-theta.vercel.app`)

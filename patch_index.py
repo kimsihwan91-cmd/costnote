@@ -6,7 +6,7 @@ import os, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = '/workspace/downloads/costnote-final.html'
 DST = os.path.join(ROOT, 'index.html')
-SITE = os.environ.get('COSTNOTE_SITE', 'https://costnote.vercel.app')
+SITE = os.environ.get('COSTNOTE_SITE', 'https://costnote-theta.vercel.app')
 
 html = open(SRC, encoding='utf-8').read()
 

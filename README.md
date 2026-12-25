@@ -25,3 +25,9 @@
 - `og.html` + `build_og.py` — og.png 렌더 (Playwright)
 - `patch_index.py` — 원본 `costnote-final.html` → `index.html` 패치 (`COSTNOTE_SITE` 로 도메인 교체)
 - `test_live.py` — 라이브 E2E (`python3 test_live.py --base https://costnote-theta.vercel.app`)
+- `test_1226.py` — 2026-12-26 추가분 검증 (Gumroad $4.99 CTA · JSON 백업/복원 · 390px/PC)
+
+## 2026-12-26 · 마지막 1m 전환 수정
+- **평생 소장 패키지 CTA**: 상단 스트립(`#buy-strip`) · 사이드바(`.sb-buy`) · 내보내기 탭 카드(`#buy-card`/`#btn-gumroad`) → `https://kimsihwan.gumroad.com/l/costnote` ($4.99, `target=_blank rel=noopener noreferrer`). 문구는 Gumroad 실제 구성(오프라인 HTML · 표준 양식 4종 · 빠른 시작 PDF · PWA)과 일치, 거짓 유료 잠금 없음.
+- **JSON 백업·복원**: 내보내기 탭 `#backup-card` — `백업 저장 (.json)` (`{app:'costnote', schema:1, savedAt, data}`) / `백업 복원 (.json)` (파일 선택 → 덮어쓰기 확인 → 정규화 복원 · 손상 파일은 에러 안내). "브라우저 캐시·사이트 데이터를 지우면 … 지우기 전에 백업하세요" 1줄 안내 + 초기화 확인창에도 백업 안내. 서버 전송 없음.
+- 검증: 로컬 `test_1226.py` 25/25 PASS · `test_live.py` 30/30 PASS (pageerror 0 · 가로 넘침 0).

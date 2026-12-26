@@ -31,3 +31,5 @@
 - **평생 소장 패키지 CTA**: 상단 스트립(`#buy-strip`) · 사이드바(`.sb-buy`) · 내보내기 탭 카드(`#buy-card`/`#btn-gumroad`) → `https://kimsihwan.gumroad.com/l/costnote` ($4.99, `target=_blank rel=noopener noreferrer`). 문구는 Gumroad 실제 구성(오프라인 HTML · 표준 양식 4종 · 빠른 시작 PDF · PWA)과 일치, 거짓 유료 잠금 없음.
 - **JSON 백업·복원**: 내보내기 탭 `#backup-card` — `백업 저장 (.json)` (`{app:'costnote', schema:1, savedAt, data}`) / `백업 복원 (.json)` (파일 선택 → 덮어쓰기 확인 → 정규화 복원 · 손상 파일은 에러 안내). "브라우저 캐시·사이트 데이터를 지우면 … 지우기 전에 백업하세요" 1줄 안내 + 초기화 확인창에도 백업 안내. 서버 전송 없음.
 - 검증: 로컬 `test_1226.py` 25/25 PASS · `test_live.py` 30/30 PASS (pageerror 0 · 가로 넘침 0).
+- 배포(2026-12-26): 커밋 `bf4e350` → Vercel 프로덕션 `dpl_89hFoX3QwWCMKa9wGUZVA2WLc9B9` READY → https://costnote-theta.vercel.app · 라이브 `test_1226.py` 25/25 · `test_live.py` 30/30 PASS · 임시 Vercel 토큰(프로젝트 costnote·1h)은 배포 직후 UI 삭제 + 삭제 후 HTTP 403 `invalidToken:true` 확인 + Vault 삭제 완료.
+- 스크린샷: `downloads/costnote-1226-fixed.png` (390 첫 화면) · `costnote-1226-tab4-mobile.png` · `costnote-1226-backup-mobile.png` · `costnote-1226-pc.png`.

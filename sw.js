@@ -1,5 +1,5 @@
 /* 원가노트(CostNote) Service Worker — 가벼운 오프라인 캐시 · 업데이트 즉시 반영 */
-var VERSION = 'costnote-v3';
+var VERSION = 'costnote-v4';
 var CACHE = VERSION;
 var PRECACHE = [
   '/',

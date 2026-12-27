@@ -522,10 +522,10 @@ a.btn{text-decoration:none}
 
 /* 배달 채널 수수료 */
 .deliv-set{display:grid;grid-template-columns:1fr;gap:5px;margin-top:10px}
-.ds-row{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:5px;align-items:center}
+.ds-row{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:4px;align-items:center}
 .ds-row.ds-head{grid-column:1 / -1;font-size:10.5px;font-weight:800;color:var(--muted);padding:0 2px}
 .ds-row.ds-head span:not(:first-child){text-align:right}
-.ds-row b{font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-row b{font-size:11.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ds-row .ds-inp{height:40px;padding:6px 8px;font-size:16px;text-align:right;font-weight:700;border-radius:10px;min-width:0}
 .ds-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px}
 .ds-foot .hint{margin:0}
@@ -557,12 +557,73 @@ a.btn{text-decoration:none}
 .dc-row.on b{color:var(--orange)}
 .dc-row span.green{color:var(--green)} .dc-row span.amber{color:var(--amber)} .dc-row span.coral{color:var(--coral)}
 .deliv-note-inline{margin:7px 0 0;font-size:10.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.deliv-src{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--green-soft);color:var(--green);font-size:11px;font-weight:700;line-height:1.55;word-break:keep-all;font-variant-numeric:tabular-nums}
+.deliv-src b{font-weight:800;color:var(--ink)}
+.deliv-src em{font-style:normal;font-weight:800;color:var(--amber)}
 @media(max-width:340px){ .dd-figs b{font-size:13.5px} .dc-row{font-size:10.5px} }
+
+/* ===== 2026-12-27 · 정산서 검산 ===== */
+.settle-card .settle-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.settle-card .card-t{margin:0;display:flex;align-items:center;gap:6px}
+.settle-badge{flex:none;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber);white-space:nowrap}
+.settle-card .hint{margin-top:4px;word-break:keep-all}
+.settle-card .hint b{color:var(--ink);font-weight:800}
+.settle-card .lbl{margin-top:11px;margin-bottom:6px}
+.settle-card .lbl em{font-style:normal;font-weight:600;font-size:11px;color:var(--muted);margin-left:4px}
+.settle-card textarea{font-size:16px;min-height:92px;font-variant-numeric:tabular-nums}
+.settle-opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.settle-opts .f>span{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.settle-opts .f>span em{font-style:normal;font-weight:600;font-size:10.5px;color:var(--muted);margin-left:3px}
+.settle-opts select,.settle-opts input{height:44px;padding:6px 8px;font-size:15px}
+.settle-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.settle-actions .btn{margin-top:0;min-height:44px;font-size:13px;padding:8px 6px;line-height:1.25;white-space:normal}
+#settle-msg{margin-top:8px}
+#settle-result{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.st-sample{margin:0 0 9px;padding:6px 9px;border-radius:9px;background:var(--amber-soft);color:var(--amber);font-size:10.5px;font-weight:700;line-height:1.45;word-break:keep-all}
+.ss-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ss-sum>div{min-width:0}
+.ss-sum span{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:1px}
+.ss-sum b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
+.ss-sum b.green{color:var(--green)} .ss-sum b.amber{color:var(--amber)} .ss-sum b.coral{color:var(--coral)}
+.ss-meta{margin:6px 0 0;font-size:11px;color:var(--muted);line-height:1.5;font-variant-numeric:tabular-nums;word-break:keep-all}
+.settle-break{margin-top:10px;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.sb-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.6fr);gap:4px;align-items:center;padding:6px 9px;border-top:1px solid var(--line-soft);font-size:11.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.sb-row:first-child{border-top:none}
+.sb-row b{text-align:left;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-row span{white-space:nowrap}
+.sb-row.sb-head{background:var(--line-soft);font-size:10px;color:var(--muted);padding:5px 9px}
+.sb-row.sb-head span:first-child{text-align:left}
+.sb-row.sb-gross b,.sb-row.sb-gross span{font-weight:800;color:var(--ink)}
+.sb-row.sb-net{background:var(--orange-soft)}
+.sb-row.sb-net b,.sb-row.sb-net span{color:var(--orange);font-weight:800}
+.sb-row.zero b,.sb-row.zero span{color:var(--muted);font-weight:600}
+.sb-row.hot span:last-child{color:var(--coral);font-weight:800}
+.settle-warn{margin-top:11px;background:var(--coral-soft);border-radius:13px;padding:11px 12px}
+.sw-title{margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--coral)}
+.settle-flag{padding-top:8px;margin-top:8px;border-top:1px solid rgba(225,29,72,.18)}
+.settle-flag:first-of-type{padding-top:0;margin-top:0;border-top:none}
+.settle-flag b{display:block;font-size:12.5px;font-weight:800;color:var(--coral);line-height:1.4;word-break:keep-all}
+.settle-flag span{display:block;margin-top:2px;font-size:11px;color:var(--ink);line-height:1.5;word-break:keep-all}
+.sw-check-t{margin:11px 0 5px;font-size:11.5px;font-weight:800;color:var(--ink)}
+.settle-check{margin:0;padding-left:17px;display:flex;flex-direction:column;gap:4px}
+.settle-check li{font-size:11px;line-height:1.5;color:var(--ink);word-break:keep-all}
+.settle-ok{margin:10px 0 0;padding:9px 11px;border-radius:11px;background:var(--green-soft);color:var(--green);font-size:11.5px;font-weight:700;line-height:1.5;word-break:keep-all}
+.settle-apply{margin-top:12px}
+.settle-apply .btn{margin-top:0;min-height:46px;font-size:13.5px;white-space:normal;line-height:1.25}
+.settle-apply .applied{margin:8px 0 0;font-size:11px;font-weight:700;color:var(--green);line-height:1.5;word-break:keep-all}
+.settle-apply .hint{margin-top:7px}
+.settle-priv{margin:10px 0 0;font-size:10.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.settle-priv b{color:var(--ink);font-weight:800}
 @media (min-width:1024px){
   .alert-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
   .alert-actions{grid-template-columns:220px 220px}
-  .deliv-set{grid-template-columns:1fr 1fr;gap:6px 18px}
   .alert-card textarea{font-size:14px}
+  .settle-card textarea{font-size:14px}
+}
+@media (min-width:1200px){
+  .deliv-set{grid-template-columns:1fr 1fr;gap:6px 18px}
+  .ds-row{gap:3px}
+  .ds-row .ds-inp{font-size:13px;padding:6px 4px}
 }
 </style>
 </head>
@@ -803,16 +864,39 @@ a.btn{text-decoration:none}
               <div id="alert-result" hidden></div>
             </div>
 
+            <!-- 정산서 검산 -->
+            <div class="card settle-card" id="settle-card">
+              <div class="settle-head">
+                <h3 class="card-t">🧾 정산서 검산</h3>
+                <span class="settle-badge" id="settle-badge" hidden>예시(테스트용)</span>
+              </div>
+              <p class="hint">배민·쿠팡이츠·요기요 사장님 사이트의 <b>정산내역 표를 그대로 복사해 붙여넣으면</b> 항목별 공제와 <b>실수령률</b>을 계산하고, 실측 수수료율을 바로 아래 배달 채널 비교에 꽂아요.</p>
+              <label class="lbl" for="settle-text">정산내역 붙여넣기 <em>표 · CSV · TSV · 항목/금액 줄</em></label>
+              <textarea id="settle-text" rows="4" placeholder="정산일  주문번호  총 주문금액  주문중개이용료  결제수수료  배달비  광고비  쿠폰분담  조정·환불&#10;또는  총 주문금액 19,000,000 / 중개수수료 -1,482,000 ..." aria-label="정산내역 붙여넣기"></textarea>
+              <div class="settle-opts">
+                <label class="f"><span>채널</span><select id="settle-ch" aria-label="정산서 채널"><option value="">자동 감지</option><option value="baemin">배민</option><option value="coupang">쿠팡이츠</option><option value="yogiyo">요기요</option></select></label>
+                <label class="f"><span>주문 건수 <em>비우면 자동</em></span><input id="settle-orders" type="number" inputmode="numeric" min="1" step="1" placeholder="자동" aria-label="주문 건수"></label>
+              </div>
+              <div class="settle-actions">
+                <button id="btn-settle-run" class="btn primary" type="button">🔍 정산서 검산</button>
+                <button id="btn-settle-sample" class="btn soft" type="button">📋 예시 데이터 넣어보기</button>
+              </div>
+              <p class="hint" id="settle-msg" hidden></p>
+              <div id="settle-result" hidden></div>
+              <p class="settle-priv">🔒 <b>100% 기기 안에서 계산 · 서버 전송 없음</b> — 붙여넣은 정산내역은 어디로도 보내지 않고 이 브라우저 밖으로 나가지 않아요.</p>
+            </div>
+
             <!-- 배달 채널 수수료 -->
             <div class="card deliv-card" id="deliv-card">
               <h3 class="card-t">🛵 배달 채널 수수료</h3>
               <p class="hint">요금제·지역·프로모션에 따라 다르니 실제 정산서 기준으로 수정하세요. (기본값은 2026-12 공개 요율 참고값)</p>
+              <p class="deliv-src" id="deliv-src" hidden></p>
               <div class="deliv-set" id="deliv-set"></div>
               <div class="ds-foot">
                 <span class="hint">아래 메뉴 카드에서 채널을 바꿔 비교해요</span>
                 <button id="btn-deliv-reset" class="btn ghost" type="button">기본값으로</button>
               </div>
-              <p class="deliv-tax">부가세(별도 표기 요금제)·광고비·사장님이 부담한 할인 쿠폰은 빼지 않은 참고 계산이에요. 매장 판매는 수수료 0원. 권장가는 식재료+수수료+배달비 합계가 목표 원가율이 되는 최소 판매가(100원 올림)예요.</p>
+              <p class="deliv-tax">부가세(별도 표기 요금제)·광고비·사장님이 부담한 할인 쿠폰은 빼지 않은 참고 계산이에요. 매장 판매는 수수료 0원. 권장가는 식재료+수수료+배달비 합계가 목표 원가율이 되는 최소 판매가(100원 올림)예요. <b>기타 %</b>는 광고·프로모션·사장님 부담 쿠폰·조정처럼 매출에 비례해 빠지는 공제 몫이고, 정산서 검산으로 채우면 실측값이 들어가요.</p>
             </div>
 
             <div id="empty-results" class="empty" hidden>
@@ -1667,11 +1751,11 @@ var DELIV_DEFAULTS = {
   custom:  {rate:0,   pay:0,   fee:0}
 };
 function defaultDelivery(){
-  var ch = {store:{rate:0, pay:0, fee:0}};
+  var ch = {store:{rate:0, pay:0, fee:0, extra:0}};
   Object.keys(DELIV_DEFAULTS).forEach(function(id){
-    ch[id] = {rate:DELIV_DEFAULTS[id].rate, pay:DELIV_DEFAULTS[id].pay, fee:DELIV_DEFAULTS[id].fee};
+    ch[id] = {rate:DELIV_DEFAULTS[id].rate, pay:DELIV_DEFAULTS[id].pay, fee:DELIV_DEFAULTS[id].fee, extra:0};
   });
-  return {active:'store', channels:ch};
+  return {active:'store', channels:ch, measured:{}};
 }
 function sanitizeDelivery(saved){
   var d = defaultDelivery();
@@ -1684,9 +1768,18 @@ function sanitizeDelivery(saved){
     d.channels[id] = {
       rate: clamp(s.rate == null ? DELIV_DEFAULTS[id] ? DELIV_DEFAULTS[id].rate : 0 : num(s.rate), 0, 100),
       pay: clamp(s.pay == null ? DELIV_DEFAULTS[id] ? DELIV_DEFAULTS[id].pay : 0 : num(s.pay), 0, 100),
+      extra: clamp(s.extra == null ? 0 : num(s.extra), 0, 100),
       fee: clamp(s.fee == null ? DELIV_DEFAULTS[id] ? DELIV_DEFAULTS[id].fee : 0 : num(s.fee), 0, 1000000)
     };
   });
+  if(saved.measured && typeof saved.measured === 'object'){
+    DELIV_CH_IDS.forEach(function(id){
+      var m = saved.measured[id];
+      if(!m || typeof m !== 'object' || !m.at) return;
+      d.measured[id] = {at:String(m.at), rate:num(m.rate), pay:num(m.pay), extra:num(m.extra), fee:num(m.fee),
+        netRate:num(m.netRate), deductRate:num(m.deductRate), feeKept:!!m.feeKept, sample:!!m.sample};
+    });
+  }
   return d;
 }
 function sanitizePriceSnapshot(s){
@@ -1918,9 +2011,10 @@ function computeMenu(m){
 function delivCalc(c, chId){
   var ch = state.delivery.channels[chId] || state.delivery.channels.store;
   var price = +c.price || 0, cost = +c.cost || 0, t = state.targetRate;
-  var rate = +ch.rate || 0, pay = +ch.pay || 0, fee = +ch.fee || 0;
-  var feeAmt = price * rate / 100, payAmt = price * pay / 100;
-  var net = price - feeAmt - payAmt - fee;
+  var rate = +ch.rate || 0, pay = +ch.pay || 0, extra = +ch.extra || 0, fee = +ch.fee || 0;
+  var pct = rate + pay + extra;
+  var feeAmt = price * pct / 100, payAmt = price * pay / 100;
+  var net = price - feeAmt - fee;
   var margin = net - cost;
   var marginRate = price > 0 ? (margin / price * 100) : 0;
   var goal = 100 - t;
@@ -1928,10 +2022,10 @@ function delivCalc(c, chId){
   if(marginRate >= goal - 0.0001) cls = 'green';
   else if(marginRate >= goal - 10) cls = 'amber';
   if(margin < 0) cls = 'coral';
-  var denom = t / 100 - (rate + pay) / 100;
+  var denom = t / 100 - pct / 100;
   var rec = null;
   if(denom > 0.00001) rec = Math.ceil(((cost + fee) / denom) / 100) * 100;
-  return {price:price, cost:cost, rate:rate, pay:pay, fee:fee, feeAmt:feeAmt, payAmt:payAmt,
+  return {price:price, cost:cost, rate:rate, pay:pay, extra:extra, pct:pct, fee:fee, feeAmt:feeAmt, payAmt:payAmt,
     net:net, margin:margin, marginRate:marginRate, goal:goal, cls:cls, rec:rec, feasible:(rec != null)};
 }
 
@@ -1948,7 +2042,7 @@ function deliveryBoxInner(m, c){
   var d = delivCalc(c, active);
   var recHTML;
   if(!d.feasible){
-    recHTML = '<div class="dd-rec bad"><b>권장가 계산 불가</b><span>수수료 ' + fmtNum(d.rate + d.pay) + '% ≥ 목표 원가율 ' + state.targetRate + '%</span></div>';
+    recHTML = '<div class="dd-rec bad"><b>권장가 계산 불가</b><span>수수료 ' + fmtNum(d.pct) + '% ≥ 목표 원가율 ' + state.targetRate + '%</span></div>';
   } else {
     var diff = d.rec - c.price;
     recHTML = '<div class="dd-rec"><b>권장 배달 판매가 ₩' + fmt(d.rec) + '</b><span>' + (diff > 0 ? '현재가 +₩' + fmt(diff) : '현재가로 목표 달성') + '</span></div>';
@@ -1969,7 +2063,7 @@ function deliveryBoxInner(m, c){
   var ch = state.delivery.channels[active];
   var note = active === 'store'
     ? ('매장 판매는 수수료 0원 · 목표 원가율 ' + state.targetRate + '% 기준')
-    : (DELIV_CH_LABELS[active] + ' 적용: 중개 ' + fmtNum(ch.rate) + '% · 결제 ' + fmtNum(ch.pay) + '% · 배달비 ₩' + fmt(ch.fee) + ' · 목표 원가율 ' + state.targetRate + '%');
+    : (DELIV_CH_LABELS[active] + ' 적용: 중개 ' + fmtNum(ch.rate) + '% · 결제 ' + fmtNum(ch.pay) + '%' + ((+ch.extra || 0) > 0 ? ' · 기타 ' + fmtNum(ch.extra) + '%' : '') + ' · 배달비 ₩' + fmt(ch.fee) + ' · 목표 원가율 ' + state.targetRate + '%');
   return head + tabs + detail +
     '<div class="deliv-cmp">' + rows + '</div>' +
     '<p class="deliv-note-inline">' + note + ' · 요금제·지역·프로모션에 따라 다르니 실제 정산서 기준으로 수정하세요.</p>';
@@ -1977,7 +2071,7 @@ function deliveryBoxInner(m, c){
 
 function renderDeliverySettings(){
   var wrap = $('#deliv-set'); if(!wrap) return;
-  var html = '<div class="ds-row ds-head"><span>채널</span><span>중개 %</span><span>결제 %</span><span>배달비(원)</span></div>';
+  var html = '<div class="ds-row ds-head"><span>채널</span><span>중개 %</span><span>결제 %</span><span>기타 %</span><span>배달비(원)</span></div>';
   ['baemin','coupang','yogiyo','custom'].forEach(function(id){
     var ch = state.delivery.channels[id];
     var lb = DELIV_CH_LABELS[id];
@@ -1985,6 +2079,7 @@ function renderDeliverySettings(){
       '<b>' + lb + '</b>' +
       '<input class="ds-inp" data-df="rate" type="number" inputmode="decimal" step="0.1" min="0" max="100" value="' + fmtNum(ch.rate) + '" aria-label="' + lb + ' 중개수수료율 %">' +
       '<input class="ds-inp" data-df="pay" type="number" inputmode="decimal" step="0.1" min="0" max="100" value="' + fmtNum(ch.pay) + '" aria-label="' + lb + ' 결제수수료율 %">' +
+      '<input class="ds-inp" data-df="extra" type="number" inputmode="decimal" step="0.1" min="0" max="100" value="' + fmtNum(ch.extra || 0) + '" aria-label="' + lb + ' 기타 공제율 %">' +
       '<input class="ds-inp" data-df="fee" type="number" inputmode="numeric" step="100" min="0" value="' + Math.round(ch.fee) + '" aria-label="' + lb + ' 배달비 원">' +
     '</div>';
   });
@@ -1993,11 +2088,27 @@ function renderDeliverySettings(){
 function syncDeliverySettingsInputs(){
   $$('#deliv-set .ds-row[data-ch]').forEach(function(row){
     var ch = state.delivery.channels[row.dataset.ch]; if(!ch) return;
-    var r = row.querySelector('[data-df="rate"]'), p = row.querySelector('[data-df="pay"]'), f = row.querySelector('[data-df="fee"]');
+    var r = row.querySelector('[data-df="rate"]'), p = row.querySelector('[data-df="pay"]'), x = row.querySelector('[data-df="extra"]'), f = row.querySelector('[data-df="fee"]');
     if(r) r.value = fmtNum(ch.rate);
     if(p) p.value = fmtNum(ch.pay);
+    if(x) x.value = fmtNum(ch.extra || 0);
     if(f) f.value = Math.round(ch.fee);
   });
+}
+function renderDelivSource(){
+  var el = $('#deliv-src'); if(!el) return;
+  var m = state.delivery && state.delivery.measured;
+  if(!m){ el.hidden = true; el.innerHTML = ''; return; }
+  var parts = [];
+  ['baemin','coupang','yogiyo','custom'].forEach(function(id){
+    var r = m[id]; if(!r) return;
+    parts.push('<b>' + DELIV_CH_LABELS[id] + '</b> 실측 정산 반영' + (r.sample ? ' <em>[예시(테스트용)]</em>' : '') +
+      ' · 중개 ' + fmtNum(r.rate) + '% · 결제 ' + fmtNum(r.pay) + '%' + ((+r.extra || 0) > 0 ? ' · 기타 ' + fmtNum(r.extra) + '%' : '') +
+      ' · 배달비 ₩' + fmt(r.fee) + (r.feeKept ? '(기존값 유지)' : '/건') + ' · 실수령률 ' + fmtNum(r.netRate) + '%');
+  });
+  if(!parts.length){ el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = '📌 ' + parts.join('<br>');
 }
 function refreshDeliveryBoxes(){
   $$('#result-list .card.res').forEach(function(card){
@@ -2005,6 +2116,369 @@ function refreshDeliveryBoxes(){
     var box = card.querySelector('.deliv-box'); if(!box) return;
     box.innerHTML = deliveryBoxInner(m, computeMenu(m));
   });
+}
+
+/* ================= 2026-12-27 · 정산서 검산 → 실측 수수료율 반영 ================= */
+var SETTLE_CH_NAMES = {baemin:'배민', coupang:'쿠팡이츠', yogiyo:'요기요'};
+var SETTLE_CENTER_NAMES = {baemin:'배민 사장님광장', coupang:'쿠팡이츠 스토어센터', yogiyo:'요기요 사장님'};
+/* 정산서마다 다른 열/항목 이름 → 공통 분류 (앞일수록 우선) */
+var SETTLE_KW = [
+  ['gross', ['총주문금액','주문금액','총매출','매출금액','총판매금액','판매금액','총결제금액','결제금액','주문총액','상품금액','매출']],
+  ['brokerage', ['주문중개수수료','주문중개이용료','중개수수료','중개이용료','주문중개료','중개료','주문수수료','중개']],
+  ['payment', ['결제수수료','결제정산수수료','결제대행수수료','전자결제수수료','pg수수료','카드수수료']],
+  ['delivery', ['배달비부담','배달비분담','배달비','배달료','배달수수료','라이더배달비','자체배달비','배달위탁비','사장님배달비','배달비용']],
+  ['ad', ['광고프로모션','광고비','프로모션비용','프로모션','우리가게클릭','클릭광고','판촉비','광고선전비','광고비용','광고']],
+  ['coupon', ['사장님부담쿠폰','쿠폰분담','사장님쿠폰','할인쿠폰','쿠폰할인','사장님할인','할인분담','쿠폰','할인']],
+  ['adjust', ['조정환불','환불조정','조정금액','환불금액','취소환불','정산조정','차감조정','조정금','조정','환불','취소']],
+  ['net', ['실입금액','입금예정금액','실지급액','총지급액','정산지급액','실입금','입금액','지급액','정산금액','실수령액','정산액']],
+  ['orders', ['주문건수','총건수','주문수','건수']]
+];
+function settleNorm(s){
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/\([^)]*\)/g, '').replace(/\[[^\]]*\]/g, '')
+    .replace(/[\s\u00a0_·・\-\/]+/g, '');
+}
+function classifySettleLabel(raw){
+  var k = settleNorm(raw); if(!k) return null;
+  var best = null;
+  for(var i = 0; i < SETTLE_KW.length; i++){
+    var cat = SETTLE_KW[i][0], kws = SETTLE_KW[i][1];
+    for(var j = 0; j < kws.length; j++){
+      var kw = settleNorm(kws[j]); if(!kw) continue;
+      var sc = -1;
+      if(k === kw) sc = 1000 - j;
+      else if(k.length <= 24 && k.indexOf(kw) >= 0) sc = 400 + kw.length * 4 - j;
+      if(sc > 0 && (!best || sc > best.score)) best = {cat:cat, kw:kw, score:sc};
+    }
+  }
+  return best;
+}
+function parseMoney(v){
+  var s = String(v == null ? '' : v).replace(/[\s\u00a0]/g, '');
+  if(!s) return NaN;
+  var neg = /[-−△]/.test(s) || /^\(.*\)$/.test(s);
+  var n = s.replace(/[^0-9.]/g, '');
+  if(!/[0-9]/.test(n)) return NaN;
+  var x = parseFloat(n);
+  if(!isFinite(x)) return NaN;
+  return neg ? -x : x;
+}
+/* 표(헤더형) → 항목별 합계. 헤더 행은 앞 20줄 안에서 찾음(제목·안내 행 허용) */
+function parseSettleTable(text){
+  var lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/);
+  var start = -1;
+  for(var i = 0; i < Math.min(lines.length, 20); i++){
+    var ln = lines[i]; if(!ln || !ln.trim()) continue;
+    var tabs = (ln.match(/\t/g) || []).length;
+    var commas = (ln.replace(/\d,\d{3}/g, '').match(/,/g) || []).length;
+    if(tabs < 1 && commas < 1) continue;
+    var cells = (tabs >= 1 && tabs >= commas) ? ln.split('\t') : ln.split(',');
+    var hit = {}, hasGross = false;
+    for(var c = 0; c < cells.length; c++){
+      var cl = classifySettleLabel(cells[c]); if(!cl) continue;
+      if(cl.cat === 'gross') hasGross = true;
+      hit[cl.cat] = true;
+    }
+    if(hasGross && Object.keys(hit).length >= 2){ start = i; break; }
+  }
+  if(start < 0) return null;
+  var rows = splitDelimitedRows(lines.slice(start).join('\n'));
+  if(!rows || rows.length < 2) return null;
+  var head = rows[0] || [];
+  var cols = {};
+  for(var j = 0; j < head.length; j++){
+    var hc = classifySettleLabel(head[j]); if(!hc) continue;
+    if(!cols[hc.cat] || hc.score > cols[hc.cat].score) cols[hc.cat] = {idx:j, score:hc.score};
+  }
+  if(!cols.gross) return null;
+  var acc = {gross:0, brokerage:0, payment:0, delivery:0, ad:0, coupon:0, adjust:0,
+    adjustNeg:0, adjustPos:0, orders:0, netStated:null, netCol:0, dataRows:0};
+  var cats = Object.keys(cols);
+  for(var r = 1; r < rows.length; r++){
+    var row = rows[r] || [];
+    var first = '';
+    for(var f = 0; f < row.length; f++){ if(String(row[f] || '').trim()){ first = String(row[f]).trim(); break; } }
+    if(!first) continue;
+    var fc = classifySettleLabel(first);
+    if(fc && fc.cat === 'net'){
+      var nv = NaN;
+      if(cols.net) nv = parseMoney(row[cols.net.idx]);
+      if(isNaN(nv)){ for(var k = row.length - 1; k >= 0; k--){ var v2 = parseMoney(row[k]); if(!isNaN(v2)){ nv = v2; break; } } }
+      if(!isNaN(nv)) acc.netStated = Math.abs(nv);
+      continue;
+    }
+    if(/^(합계|총계|소계|total|계$)/i.test(first)) continue;
+    acc.dataRows++;
+    if(cols.net){ var ncv = parseMoney(row[cols.net.idx]); if(!isNaN(ncv)) acc.netCol += Math.abs(ncv); }
+    for(var q = 0; q < cats.length; q++){
+      var cat = cats[q];
+      var v = parseMoney(row[cols[cat].idx]); if(isNaN(v)) continue;
+      acc[cat] += v;
+      if(cat === 'adjust'){ if(v < 0) acc.adjustNeg += -v; else acc.adjustPos += v; }
+    }
+  }
+  if(acc.netStated == null && acc.netCol > 0) acc.netStated = acc.netCol;
+  if(!(Math.abs(acc.gross) > 0)) return null;
+  return acc;
+}
+/* 항목/금액 줄(문자·TSV 2열) → 항목별 합계 */
+function parseSettleKV(text){
+  var acc = {gross:0, brokerage:0, payment:0, delivery:0, ad:0, coupon:0, adjust:0,
+    adjustNeg:0, adjustPos:0, orders:0, netStated:null, dataRows:0};
+  var lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/);
+  lines.forEach(function(rawLine){
+    var line = String(rawLine || '').trim().replace(/^[-•·*]\s*/, '');
+    if(!line) return;
+    var m = line.match(/^(.+?)[\s:：\t]+((?:₩|원)?\s*[-+−△]?\(?[\d][\d,]*(?:\.\d+)?\)?)\s*(원|건|%)?$/);
+    if(!m) return;
+    var lab = m[1].trim(), cls = null;
+    for(var t = 0; t < 4; t++){
+      cls = classifySettleLabel(lab);
+      if(cls) break;
+      var trimmed = lab.replace(/[\s\t]+[\d.,]+%?$/, '').trim();
+      if(trimmed === lab) break;
+      lab = trimmed;
+    }
+    if(!cls) return;
+    var val = parseMoney(m[2]); if(isNaN(val)) return;
+    var cat = cls.cat;
+    if(cat === 'net'){ acc.netStated = Math.abs(val); return; }
+    if(cat === 'orders'){ acc.orders += Math.abs(val); return; }
+    if(cat === 'gross' && !(Math.abs(val) > 0)) return;
+    acc[cat] += val;
+    if(cat === 'adjust'){ if(val < 0) acc.adjustNeg += -val; else acc.adjustPos += val; }
+    acc.dataRows++;
+  });
+  if(!(Math.abs(acc.gross) > 0)) return null;
+  return acc;
+}
+function parseSettlementText(text){
+  var raw = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+  if(!raw.trim()) return null;
+  var detected = '';
+  if(/배달의\s*민족|배민|baemin/i.test(raw)) detected = 'baemin';
+  else if(/쿠팡이츠|쿠팡|coupang/i.test(raw)) detected = 'coupang';
+  else if(/요기요|yogiyo/i.test(raw)) detected = 'yogiyo';
+  var t = parseSettleTable(raw);
+  var mode = 'table';
+  if(!t){ t = parseSettleKV(raw); mode = 'kv'; }
+  if(!t) return null;
+  var out = {
+    gross: Math.abs(t.gross), brokerage: Math.abs(t.brokerage), payment: Math.abs(t.payment),
+    delivery: Math.abs(t.delivery), ad: Math.abs(t.ad), coupon: Math.abs(t.coupon), adjust: Math.abs(t.adjust),
+    adjustNeg: t.adjustNeg, adjustPos: t.adjustPos, netStated: t.netStated,
+    orders: t.orders > 0 ? Math.round(t.orders) : 0, rows: t.dataRows || 0,
+    detected: detected, mode: mode, tableRows: t.dataRows || 0, tableOrders: t.orders || 0
+  };
+  if(!out.orders && mode === 'table' && out.tableRows >= 2) out.orders = out.tableRows;
+  return out;
+}
+function round2(v){ return Math.round((+v || 0) * 100) / 100; }
+function settleCalc(p){
+  var gross = Math.max(0, p.gross || 0);
+  var amts = {brokerage:p.brokerage || 0, payment:p.payment || 0, delivery:p.delivery || 0,
+    ad:p.ad || 0, coupon:p.coupon || 0, adjust:p.adjust || 0};
+  var ded = amts.brokerage + amts.payment + amts.delivery + amts.ad + amts.coupon + amts.adjust;
+  var net = gross - ded;
+  var pct = function(v){ return gross > 0 ? v / gross * 100 : 0; };
+  var extraAmt = amts.ad + amts.coupon + amts.adjust;
+  var orders = p.orders > 0 ? p.orders : 0;
+  return {
+    gross:gross, ded:ded, net:net, netRate:pct(net), deductRate:pct(ded), amts:amts,
+    rates:{brokerage:pct(amts.brokerage), payment:pct(amts.payment), delivery:pct(amts.delivery), ad:pct(amts.ad), coupon:pct(amts.coupon), adjust:pct(amts.adjust)},
+    extraAmt:extraAmt, extraRate:pct(extraAmt), orders:orders,
+    avgOrder: orders > 0 ? gross / orders : null,
+    feePerOrder: orders > 0 ? Math.round(amts.delivery / orders) : null
+  };
+}
+function settleFlags(p, c, chId){
+  var flags = [];
+  if(!p || !c || !(c.gross > 0)) return flags;
+  var base = DELIV_DEFAULTS[chId] || null;
+  if(base){
+    var dBrok = c.rates.brokerage - base.rate;
+    if(dBrok >= 2 - 1e-9){
+      flags.push({key:'brokerage', title:'중개수수료율이 기본 요율보다 +' + dBrok.toFixed(1) + '%p 높아요',
+        desc:'실측 ' + c.rates.brokerage.toFixed(1) + '% vs 공개 요율 ' + base.rate + '%(부가세 별도). 부가세 포함 요금제·광고 연동 수수료·프로모션 조건을 확인하세요.'});
+    }
+    if(c.orders > 0){
+      var expTotal = base.rate + base.pay + (base.fee * c.orders / c.gross * 100);
+      var dTot = c.deductRate - expTotal;
+      if(dTot >= 2 - 1e-9){
+        flags.push({key:'total', title:'총 공제율이 예상보다 +' + dTot.toFixed(1) + '%p 높아요',
+          desc:'실측 공제율 ' + c.deductRate.toFixed(1) + '% vs 기본 요율 기준 예상 ' + expTotal.toFixed(1) + '% (중개 ' + base.rate + '% + 결제 ' + base.pay + '% + 배달비 ₩' + fmt(base.fee) + '/건). 광고·쿠폰·조정 차감이 겹쳤는지 보세요.'});
+      }
+    }
+  }
+  var adjNeg = p.adjustNeg || 0;
+  var adjNegRatio = c.gross > 0 ? adjNeg / c.gross * 100 : 0;
+  var adjNegShare = c.ded > 0 ? adjNeg / c.ded * 100 : 0;
+  if(adjNeg > 0 && (adjNegRatio >= 2 - 1e-9 || adjNegShare >= 15 - 1e-9)){
+    flags.push({key:'adjust', title:'조정·환불 차감이 매출의 ' + adjNegRatio.toFixed(1) + '%로 커요',
+      desc:'조정·환불 −₩' + fmt(adjNeg) + ' · 총 공제의 ' + adjNegShare.toFixed(1) + '%. 주문별 취소·환불 내역이 실제와 맞는지 확인하세요.'});
+  }
+  if(c.ded >= c.gross){
+    flags.push({key:'negative', title:'공제 합계가 매출보다 커요',
+      desc:'공제 ₩' + fmt(c.ded) + ' ≥ 매출 ₩' + fmt(c.gross) + '. 항목이 잘못 붙여넣어졌거나 정산 기간이 다른지 확인하세요.'});
+  }
+  if(p.netStated != null){
+    var nd = Math.abs(p.netStated - c.net);
+    if(nd > Math.max(100, c.gross * 0.001)){
+      flags.push({key:'net', title:'정산서 실입금액과 항목 합이 ₩' + fmt(nd) + ' 어긋나요',
+        desc:'정산서 실입금액 ₩' + fmt(p.netStated) + ' vs 공제 항목 합 계산 ₩' + fmt(c.net) + '. 빠진 공제 항목(부가세·원천세·선결제 등)이 있는지 확인하세요.'});
+    }
+  }
+  return flags;
+}
+var settleResult = null;
+var SAMPLE_SETTLE_TEXT = [
+  '[배민] 정산내역 · 예시(테스트용) — 실제 매출 아님',
+  '정산일\t주문번호\t총 주문금액\t주문중개이용료\t결제수수료\t배달비\t광고비\t쿠폰분담\t조정·환불',
+  '2026-12-01\tA001\t30000\t-2940\t-900\t-3400\t-400\t-500\t0',
+  '2026-12-01\tA002\t20000\t-1960\t-600\t-3400\t-400\t-300\t0',
+  '2026-12-02\tA003\t40000\t-3920\t-1200\t-3400\t-400\t-1000\t0',
+  '2026-12-02\tA004\t15000\t-1470\t-450\t-3400\t-400\t0\t0',
+  '2026-12-03\tA005\t50000\t-4900\t-1500\t-3400\t-400\t-2000\t-4500',
+  '2026-12-03\tA006\t25000\t-2450\t-750\t-3400\t-400\t-500\t0',
+  '합계\t\t180000\t-17640\t-5400\t-20400\t-2400\t-4300\t-4500',
+  '실입금액\t\t125360'
+].join('\n');
+function renderSettleResult(){
+  var box = $('#settle-result'); if(!box) return;
+  if(!settleResult){ box.hidden = true; box.innerHTML = ''; return; }
+  var p = settleResult.parsed, c = settleResult.calc, flags = settleResult.flags, chId = settleResult.chId;
+  var chName = SETTLE_CH_NAMES[chId] || '';
+  var flagKeys = {}; flags.forEach(function(f){ flagKeys[f.key] = true; });
+  var html = '';
+  if(settleResult.sample){
+    html += '<p class="st-sample">🧪 예시(테스트용) 데이터예요 — 실제 매출·정산 수치가 아닙니다. 구조만 참고하세요.</p>';
+  }
+  var cls = flags.length ? 'coral' : 'green';
+  html += '<div class="ss-sum">' +
+    '<div><span>실수령액</span><b class="' + cls + '">₩' + fmt(c.net) + '</b></div>' +
+    '<div><span>실수령률</span><b class="' + cls + '">' + c.netRate.toFixed(1) + '%</b></div>' +
+    '<div><span>총 공제율</span><b class="' + (flags.length ? 'coral' : '') + '">' + c.deductRate.toFixed(1) + '%</b></div>' +
+  '</div>';
+  var meta = '총 주문금액 ₩' + fmt(c.gross) + ' · ' + (p.mode === 'table' ? '표 ' + p.rows + '행 인식' : '항목/금액 줄 인식');
+  if(c.orders > 0) meta += ' · 주문 ' + fmt(c.orders) + '건 · 평균 주문 ₩' + fmt(c.avgOrder) + ' · 배달비 ₩' + fmt(c.feePerOrder) + '/건';
+  else meta += ' · 주문 건수 미입력(배달비는 기존 설정값 유지) · 채널 ' + (chName || '미지정');
+  html += '<p class="ss-meta">' + esc(meta) + '</p>';
+  var rowDefs = [
+    ['brokerage', '중개수수료'], ['payment', '결제수수료'], ['delivery', '배달비 분담'],
+    ['ad', '광고·프로모션'], ['coupon', '쿠폰 분담'], ['adjust', '조정·환불']
+  ];
+  var brk = '<div class="settle-break"><div class="sb-row sb-head"><span>항목</span><span>금액</span><span>매출 대비</span></div>' +
+    '<div class="sb-row sb-gross"><b>총 주문금액</b><span>₩' + fmt(c.gross) + '</span><span>100%</span></div>';
+  rowDefs.forEach(function(rd){
+    var cat = rd[0], amt = c.amts[cat], rt = c.rates[cat];
+    var zero = !(amt > 0);
+    var hot = (cat === 'brokerage' && flagKeys.brokerage) || (cat === 'adjust' && flagKeys.adjust);
+    brk += '<div class="sb-row' + (zero ? ' zero' : '') + (hot ? ' hot' : '') + '"><b>' + rd[1] + '</b><span>' + (zero ? '₩0' : '−₩' + fmt(amt)) + '</span><span>' + rt.toFixed(1) + '%</span></div>';
+  });
+  brk += '<div class="sb-row sb-net"><b>실수령액</b><span>₩' + fmt(c.net) + '</span><span>' + c.netRate.toFixed(1) + '%</span></div></div>';
+  html += brk;
+  if(flags.length){
+    html += '<div class="settle-warn"><div class="sw-title">⚠️ 이상 차감 의심 ' + flags.length + '건</div>';
+    flags.forEach(function(f){ html += '<div class="settle-flag"><b>' + esc(f.title) + '</b><span>' + esc(f.desc) + '</span></div>'; });
+    html += '<div class="sw-check-t">📞 고객센터 문의 체크리스트</div><ol class="settle-check">' +
+      '<li>정산내역 상세(정산 기간·주문별)에서 초과 차감된 항목명과 금액을 먼저 확인하세요.</li>' +
+      '<li>요금제(배민배달·배민1·포장 등)와 부가세 포함 여부, 광고·쿠폰 분담 조건 화면을 캡처해 두세요.</li>' +
+      '<li>' + esc(chName ? SETTLE_CENTER_NAMES[chId] : '해당 플랫폼 사장님 고객센터') + ' 1:1 문의에 정산 기간·총 주문금액·초과 항목·금액을 적어 재정산을 요청하세요.</li>' +
+    '</ol></div>';
+  } else {
+    html += '<p class="settle-ok">✅ 이상 차감 없음 — 기본 요율 범위 안이에요.</p>';
+  }
+  var canApply = !!chName;
+  var applied = settleResult.appliedCh && settleResult.appliedCh === chId;
+  var applyLabel = applied ? ('✔ ' + chName + '에 반영됨 · 다시 반영') : (canApply ? ('⬇️ 실측 수수료율로 반영 (' + chName + ')') : '⬇️ 실측 수수료율로 반영');
+  var note;
+  if(canApply){
+    note = '반영값 → ' + chName + ': 중개 ' + fmtNum(round2(c.rates.brokerage)) + '% · 결제 ' + fmtNum(round2(c.rates.payment)) + '% · 기타(광고·쿠폰·조정) ' + fmtNum(round2(c.extraRate)) + '%';
+    note += (c.feePerOrder != null) ? (' · 배달비 ₩' + fmt(c.feePerOrder) + '/건') : ' · 배달비는 기존 값 유지(주문 건수 넣으면 자동)';
+    if(c.avgOrder != null) note += ' · 평균 주문 ₩' + fmt(c.avgOrder) + ' 기준 실수령률 ' + c.netRate.toFixed(1) + '% 재현';
+  } else {
+    note = '채널을 고르면(배민·쿠팡이츠·요기요) 어느 채널에 반영할지 정해요.';
+  }
+  html += '<div class="settle-apply"><button class="btn primary" type="button" data-act="settle-apply"' + (canApply ? '' : ' disabled') + '>' + esc(applyLabel) + '</button>' +
+    '<p class="' + (applied ? 'applied' : 'hint') + '">' + (applied ? '✅ 메뉴별 실마진율·권장 배달가가 방금 다시 계산됐어요. ' : '') + esc(note) + '</p></div>';
+  box.innerHTML = html;
+  box.hidden = false;
+}
+function currentSettleChannel(detected){
+  var sel = $('#settle-ch');
+  var v = sel ? sel.value : '';
+  return v || detected || '';
+}
+function runSettlementCheck(opts){
+  opts = opts || {};
+  var ta = $('#settle-text');
+  var text = ta ? String(ta.value || '') : '';
+  if(!text.trim()){ showMsg('#settle-msg', '정산내역을 붙여넣거나 “📋 예시 데이터 넣어보기”를 눌러 주세요.', true); return false; }
+  var p = parseSettlementText(text);
+  if(!p || !(p.gross > 0)){
+    settleResult = null; renderSettleResult();
+    var bd0 = $('#settle-badge'); if(bd0) bd0.hidden = true;
+    showMsg('#settle-msg', '총 주문금액(매출) 항목을 못 찾았어요. 정산내역 표를 그대로 붙여넣거나 “총 주문금액 19,000,000”처럼 항목명과 금액을 함께 넣어 주세요.', true);
+    return false;
+  }
+  var ordEl = $('#settle-orders');
+  var manualOrders = ordEl && String(ordEl.value).trim() !== '' ? Math.round(num(ordEl.value)) : 0;
+  if(manualOrders > 0) p.orders = manualOrders;
+  var chId = currentSettleChannel(p.detected);
+  var c = settleCalc(p);
+  var flags = settleFlags(p, c, chId);
+  var sample = opts.sample != null ? !!opts.sample : !!(settleResult && settleResult.sample);
+  var prevApplied = (settleResult && settleResult.appliedCh === chId) ? chId : '';
+  settleResult = {parsed:p, calc:c, flags:flags, chId:chId, sample:sample, appliedCh:prevApplied};
+  var bd = $('#settle-badge'); if(bd) bd.hidden = !sample;
+  showMsg('#settle-msg', '', false);
+  renderSettleResult();
+  return true;
+}
+function applySettlement(){
+  if(!settleResult) return false;
+  var p = settleResult.parsed, c = settleResult.calc, chId = settleResult.chId;
+  if(chId !== 'baemin' && chId !== 'coupang' && chId !== 'yogiyo'){
+    showMsg('#settle-msg', '채널을 배민·쿠팡이츠·요기요 중에서 골라 주세요.', true);
+    return false;
+  }
+  var ch = state.delivery.channels[chId]; if(!ch) return false;
+  ch.rate = round2(c.rates.brokerage);
+  ch.pay = round2(c.rates.payment);
+  ch.extra = round2(c.extraRate);
+  var feeKept = false;
+  if(c.feePerOrder != null) ch.fee = c.feePerOrder; else feeKept = true;
+  state.delivery.active = chId;
+  if(!state.delivery.measured) state.delivery.measured = {};
+  state.delivery.measured[chId] = {at:new Date().toISOString(), rate:ch.rate, pay:ch.pay, extra:ch.extra, fee:ch.fee,
+    netRate:Math.round(c.netRate * 10) / 10, deductRate:Math.round(c.deductRate * 10) / 10, feeKept:feeKept, sample:!!settleResult.sample};
+  save();
+  settleResult.appliedCh = chId;
+  syncDeliverySettingsInputs();
+  renderDelivSource();
+  renderResults();
+  renderSummary();
+  showMsg('#settle-msg', '', false);
+  renderSettleResult();
+  toast(SETTLE_CH_NAMES[chId] + ' 실측 수수료율 반영 · 중개 ' + fmtNum(ch.rate) + '% · 결제 ' + fmtNum(ch.pay) + '%' + (ch.extra > 0 ? ' · 기타 ' + fmtNum(ch.extra) + '%' : '') + ' · 배달비 ₩' + fmt(ch.fee));
+  return true;
+}
+function loadSettleSample(){
+  var ta = $('#settle-text'); if(!ta) return;
+  ta.value = SAMPLE_SETTLE_TEXT;
+  var ordEl = $('#settle-orders'); if(ordEl) ordEl.value = '';
+  var sel = $('#settle-ch'); if(sel) sel.value = '';
+  var run = runSettlementCheck({sample:true});
+  if(run) toast('예시(테스트용) 정산내역을 넣었어요');
+}
+function resetSettleState(){
+  settleResult = null;
+  var ta = $('#settle-text'); if(ta) ta.value = '';
+  var ordEl = $('#settle-orders'); if(ordEl) ordEl.value = '';
+  var sel = $('#settle-ch'); if(sel) sel.value = '';
+  var bd = $('#settle-badge'); if(bd) bd.hidden = true;
+  var msg = $('#settle-msg'); if(msg){ msg.hidden = true; msg.textContent = ''; }
+  renderSettleResult();
 }
 
 /* ================= 2026-12-26 · 단가 인상 감지 ================= */
@@ -2712,6 +3186,7 @@ function renderAll(){
   renderSidebar();
   renderAlertCard();
   renderDeliverySettings();
+  renderDelivSource();
 }
 
 function avgRateOf(){
@@ -2754,7 +3229,7 @@ function setTab(n){
   $$('.panel').forEach(function(p){ p.hidden = ((+p.id.split('-')[1]) !== n); });
   if(n === 1) renderOrders();
   if(n === 2) renderMenus();
-  if(n === 3){ renderResults(); renderAlertCard(); renderDeliverySettings(); }
+  if(n === 3){ renderResults(); renderAlertCard(); renderDeliverySettings(); renderDelivSource(); }
   if(n === 4) renderSummary();
   window.scrollTo(0, 0);
 }
@@ -3167,6 +3642,7 @@ function restoreBackupText(text){
     alertResult = null;
     var ao = $('#alert-old'), an = $('#alert-new'); if(ao) ao.value = ''; if(an) an.value = '';
     var am = $('#alert-msg'); if(am){ am.hidden = true; am.textContent = ''; }
+    resetSettleState();
     resetUi(); resetQuickForms(); syncControls(); save(); renderAll();
     showBackupMsg('백업을 복원했어요 · 발주 ' + state.orders.length + '개 · 메뉴 ' + state.menus.length + '개', false);
     toast('백업을 복원했어요 · 발주 ' + state.orders.length + '개 · 메뉴 ' + state.menus.length + '개');
@@ -3211,6 +3687,7 @@ function doReset(){
   state.tab = tab;
   resetUi();
   resetAlertState();
+  resetSettleState();
   resetQuickForms();
   syncControls(); save(); renderAll();
   toast('모두 지웠어요');
@@ -3712,8 +4189,9 @@ function bind(){
       var f = el.dataset.df;
       var v = num(el.value);
       if(f === 'fee') ch.fee = clamp(v, 0, 1000000);
-      else if(f === 'rate' || f === 'pay') ch[f] = clamp(v, 0, 100);
+      else if(f === 'rate' || f === 'pay' || f === 'extra') ch[f] = clamp(v, 0, 100);
       else return;
+      if(state.delivery.measured && state.delivery.measured[chId]){ delete state.delivery.measured[chId]; renderDelivSource(); }
       save();
       refreshDeliveryBoxes();
     };
@@ -3725,10 +4203,39 @@ function bind(){
     var act = state.delivery.active;
     state.delivery = defaultDelivery();
     state.delivery.active = act;
+    if(settleResult){ settleResult.appliedCh = ''; renderSettleResult(); }
     save();
     syncDeliverySettingsInputs();
+    renderDelivSource();
     refreshDeliveryBoxes();
     toast('배달 수수료를 기본값으로 되돌렸어요');
+  });
+
+  /* 정산서 검산 */
+  var btnSettleRun = $('#btn-settle-run');
+  if(btnSettleRun) btnSettleRun.addEventListener('click', function(){ runSettlementCheck(); });
+  var btnSettleSample = $('#btn-settle-sample');
+  if(btnSettleSample) btnSettleSample.addEventListener('click', loadSettleSample);
+  var settleText = $('#settle-text');
+  if(settleText) settleText.addEventListener('input', function(){
+    var bd = $('#settle-badge'); if(bd) bd.hidden = true;
+    if(settleResult) settleResult.sample = false;
+  });
+  var settleCh = $('#settle-ch');
+  if(settleCh) settleCh.addEventListener('change', function(){
+    if(!settleResult) return;
+    runSettlementCheck({sample: settleResult.sample});
+  });
+  var settleOrders = $('#settle-orders');
+  if(settleOrders) settleOrders.addEventListener('change', function(){
+    if(!settleResult) return;
+    var ta = $('#settle-text');
+    if(ta && ta.value.trim()) runSettlementCheck({sample: settleResult.sample});
+  });
+  var settleBox = $('#settle-result');
+  if(settleBox) settleBox.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-act]'); if(!btn) return;
+    if(btn.dataset.act === 'settle-apply') applySettlement();
   });
 }
 
@@ -3777,7 +4284,11 @@ window.__costnote = {
   delivCalc:delivCalc, deliveryBoxInner:deliveryBoxInner, buildSnapshotFromOrders:buildSnapshotFromOrders,
   runPriceAlert:runPriceAlert, savePriceSnapshot:savePriceSnapshot, runAlertSample:runAlertSample,
   defaultDelivery:defaultDelivery, refreshDeliveryBoxes:refreshDeliveryBoxes,
-  getAlertResult:function(){ return alertResult; }
+  getAlertResult:function(){ return alertResult; },
+  parseSettlementText:parseSettlementText, settleCalc:settleCalc, settleFlags:settleFlags,
+  runSettlementCheck:runSettlementCheck, applySettlement:applySettlement, loadSettleSample:loadSettleSample,
+  renderDelivSource:renderDelivSource, SAMPLE_SETTLE_TEXT:SAMPLE_SETTLE_TEXT,
+  getSettleResult:function(){ return settleResult; }
 };
 })();
 </script>

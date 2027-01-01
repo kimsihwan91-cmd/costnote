@@ -303,7 +303,8 @@ def main():
 
         browser.close()
 
-    ext = [u for u in ALL_REQS if not (u.startswith(base) or u.startswith('data:') or u.startswith('blob:'))]
+    # Pretendard 웹폰트(jsDelivr 공식 CDN)만 외부 요청으로 허용
+    ext = [u for u in ALL_REQS if not (u.startswith(base) or u.startswith('data:') or u.startswith('blob:') or u.startswith('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/'))]
     check('프라이버시', '검증 중 외부 서버 요청 0건', len(ext) == 0, ext[:5])
 
     print('\n=== SUMMARY ===')

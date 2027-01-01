@@ -190,7 +190,7 @@ def main():
           const card = document.getElementById('rev-card');
           const out = document.getElementById('rev-out');
           const list = document.getElementById('rev-list');
-          const rows = [...list.querySelectorAll('.rev-item')].map(r => ({name: r.querySelector('.ri-name').innerText, rec: r.querySelector('.ri-price').innerText, sub: r.querySelector('.ri-sub').innerText, up: r.classList.contains('up')}));
+          const rows = [...list.querySelectorAll('.rev-item')].map(r => ({name: r.querySelector('.ri-name').innerText, rec: r.querySelector('.ri-price').innerText, sub: r.querySelector('.ri-sub').innerText, up: r.classList.contains('up'), badge: r.querySelector('.ri-badge').innerText, btn: !!r.querySelector('.ri-apply')}));
           const r = card.getBoundingClientRect();
           return {exists: !!card, out: out.innerText, formula: document.getElementById('rev-formula').innerText, rate: document.getElementById('rev-rate').value, round: document.getElementById('rev-round').value, rows: rows, w: Math.round(r.width), h: Math.round(r.height)}; }""")
         check('역산', '역산 카드 존재 · 목표 원가율/올림 값 = 25% / 100원 · 메뉴별 권장가 목록 표시', rev['exists'] and rev['rate'] == '25' and rev['round'] == '100' and len(rev['rows']) > 0, rev)
@@ -203,6 +203,11 @@ def main():
             if e['name'] != r['name'] or r['rec'].replace(',', '') != '₩%d' % e['rec']:
                 ok_rows = False
         check('역산', '메뉴별 권장 판매가 = ⌈원가 ÷ 25% ÷ 100⌉×100 (전 메뉴 일치)', ok_rows, {'exp': exp_rows, 'rows': rev['rows']})
+
+        # 적용 버튼은 '올려야 할 메뉴'(up)에만 — 여유 있는 메뉴엔 없음
+        ok_btn = all((r['btn'] == r['up']) for r in rev['rows']) and any(r['up'] for r in rev['rows']) and any(not r['up'] for r in rev['rows'])
+        check('역산', '[이 가격 적용] 버튼은 권장가가 현재가보다 높은(올려야 하는) 메뉴에만 · 여유 있는 메뉴엔 버튼 없음(가격 인하 오조언 방지)',
+              ok_btn and all((r['btn'] == ('권장가까지' in r['badge'])) for r in rev['rows']), rev['rows'])
 
         # 직접 원가 입력
         pg.fill('#rev-cost', '1120'); pg.wait_for_timeout(250)
@@ -237,7 +242,7 @@ def main():
           const rec = parseInt(r.querySelector('.ri-price').innerText.replace(/[^0-9]/g, ''), 10);
           return {name: name, price: m.price, rec: rec}; }""")
         pg.wait_for_timeout(500)
-        check('역산', '[이 가격 적용] → 해당 메뉴 판매가가 권장가로 바뀜', apply and apply['price'] == apply['rec'] and apply['rec'] > 0, apply)
+        check('역산', '[이 가격 적용] → 올려야 하는 메뉴(딸기라떼) 판매가가 권장가로 오름(5,500→10,200)', apply and apply['name'] == '딸기라떼' and apply['price'] == apply['rec'] == 10200, apply)
         toast_ok = pg.evaluate("() => !document.getElementById('toast').hidden && document.getElementById('toast').innerText.indexOf('판매가를') >= 0")
         check('역산', '적용 후 토스트 표시', toast_ok)
 

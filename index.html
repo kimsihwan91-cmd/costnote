@@ -3205,7 +3205,7 @@ function revItemHTML(x, t, unit){
     '<div><div class="ri-name">' + esc(m.name || '이름 없음') + '</div>' +
       '<div class="ri-sub">현재 ₩' + fmt(c.price) + ' · 원가 ₩' + fmt(c.cost) + ' (' + c.rate.toFixed(1) + '%)</div></div>' +
     '<div><div class="ri-price" data-role="rev-rec">₩' + fmt(rec) + '</div><div class="ri-badge">' + badge + '</div></div>' +
-    (Math.abs(diff) >= 0.5 ? '<button class="ri-apply" type="button" data-act="rev-apply" data-id="' + m.id + '">이 가격 적용</button>' : '') +
+    (up ? '<button class="ri-apply" type="button" data-act="rev-apply" data-id="' + m.id + '">이 가격 적용</button>' : '') +
   '</div>';
 }
 function renderRevCard(){

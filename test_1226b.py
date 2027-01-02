@@ -212,7 +212,7 @@ def main():
               mm['딸기라떼']['over'] and mm['딸기라떼']['rec'] == 12600 and mm['카페라떼']['over'] and mm['카페라떼']['rec'] == 5100 and
               mm['바닐라라떼']['over'] and mm['바닐라라떼']['rec'] == 6000 and (not mm['아메리카노']['over']) and mm['아메리카노']['rec'] == 3600,
               {k: mm[k] for k in ['딸기라떼', '카페라떼', '바닐라라떼', '아메리카노']})
-        check('단가인상', '결과 DOM에 오른 재료 7개 · 목표 초과 · 권장가 문구', '오른 재료 7개' in al['text'] and '목표 25% 초과' in al['text'] and '₩12,600' in al['text'] and '+25.0%' in al['text'], al['text'][:240])
+        check('단가인상', '결과 DOM에 오른 재료 7개 · 목표 초과 · 비현실 딸기라떼는 권장가 대신 상한 경고(₩12,600 미노출) · 현실 권장가(카페라떼 ₩5,100) 표시', '오른 재료 7개' in al['text'] and '목표 25% 초과' in al['text'] and '⚠ 가격만 올리면 비현실적' in al['text'] and '₩12,600' not in al['text'] and '₩5,100' in al['text'] and '+25.0%' in al['text'], al['text'][:400])
         ov = overflow_x(pg)
         check('모바일', '단가 인상 결과 후 가로 오버플로 0px', ov['over'] == 0, ov)
 
@@ -336,9 +336,9 @@ def main():
 
         r_bm = pick_channel('baemin')
         eb = deliv_expected(5000, calc['cost'], 25, 7.8, 3.0, 3400)
-        check('배달', '배민 토글 — 실수령 ₩1,060 · 실마진 -₩41(-0.8%) · 권장 배달 판매가 ₩31,700',
+        check('배달', '배민 토글 — 실수령 ₩1,060 · 실마진 -₩41(-0.8%) · 비현실 권장가 ₩31,700 대신 상한 경고',
               r_bm['active'] == 'baemin' and r_bm['onTab'] == '배민' and close(r_bm['d']['net'], eb[0], 0.5) and close(r_bm['d']['margin'], eb[1], 0.5) and
-              close(r_bm['d']['marginRate'], eb[2], 0.05) and r_bm['d']['rec'] == eb[3] == 31700 and '₩1,060' in r_bm['text'] and '-0.8%' in r_bm['text'] and '₩31,700' in r_bm['text'],
+              close(r_bm['d']['marginRate'], eb[2], 0.05) and r_bm['d']['rec'] == eb[3] == 31700 and '₩1,060' in r_bm['text'] and '-0.8%' in r_bm['text'] and '⚠ 가격만 올리면 비현실적' in r_bm['text'] and '₩31,700' not in r_bm['text'],
               (r_bm['d'], eb))
         r_cp = pick_channel('coupang')
         check('배달', '쿠팡이츠 토글 — 기본값 배민과 동일(7.8/3/3400) · 권장 ₩31,700', r_cp['active'] == 'coupang' and r_cp['d']['rec'] == 31700 and close(r_cp['d']['net'], 1060, 0.5), r_cp['d'])
@@ -386,8 +386,8 @@ def main():
         r_t30 = pg.evaluate("""() => { const c=[...document.querySelectorAll('#result-list .card.res')].find(x => x.querySelector('.res-name').textContent === '카페라떼');
             const d=window.__costnote.delivCalc(window.__costnote.computeMenu(window.__costnote.getState().menus.find(x=>x.name==='카페라떼')),'custom');
             return {d, t: window.__costnote.getState().targetRate, text: c.querySelector('.deliv-box').innerText.replace(/\\s+/g,' '), open: c.classList.contains('open')}; }""")
-        check('배달', '목표 원가율 30%로 바꾸면 배달 권장가 재계산(₩9,200) · 카드 열림 유지',
-              r_t30['t'] == 30 and r_t30['d']['rec'] == 9200 and '₩9,200' in r_t30['text'] and '목표 원가율 30%' in r_t30['text'] and r_t30['open'], r_t30['d'])
+        check('배달', '목표 원가율 30%로 바꾸면 배달 권장가 재계산(₩9,200 → 현재가의 1.5배 초과라 상한 경고) · 카드 열림 유지',
+              r_t30['t'] == 30 and r_t30['d']['rec'] == 9200 and '⚠ 가격만 올리면 비현실적' in r_t30['text'] and '₩9,200' not in r_t30['text'] and '목표 30%' in r_t30['text'] and r_t30['open'], (r_t30['d'], r_t30['text'][:300]))
         # reset default button
         pg.click('#btn-deliv-reset')
         pg.wait_for_timeout(350)

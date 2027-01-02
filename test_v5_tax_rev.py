@@ -190,24 +190,29 @@ def main():
           const card = document.getElementById('rev-card');
           const out = document.getElementById('rev-out');
           const list = document.getElementById('rev-list');
-          const rows = [...list.querySelectorAll('.rev-item')].map(r => ({name: r.querySelector('.ri-name').innerText, rec: r.querySelector('.ri-price').innerText, sub: r.querySelector('.ri-sub').innerText, up: r.classList.contains('up'), badge: r.querySelector('.ri-badge').innerText, btn: !!r.querySelector('.ri-apply')}));
+          const rows = [...list.querySelectorAll('.rev-item')].map(r => ({name: r.querySelector('.ri-name').innerText, rec: r.querySelector('.ri-price') ? r.querySelector('.ri-price').innerText : '', sub: r.querySelector('.ri-sub').innerText, up: r.classList.contains('up'), unreal: r.classList.contains('unreal'), warn: (r.querySelector('.ri-warn') || {}).innerText || '', fix: (r.querySelector('.ri-fix') || {}).innerText || '', badge: r.querySelector('.ri-badge') ? r.querySelector('.ri-badge').innerText : '', btn: !!r.querySelector('.ri-apply')}));
           const r = card.getBoundingClientRect();
           return {exists: !!card, out: out.innerText, formula: document.getElementById('rev-formula').innerText, rate: document.getElementById('rev-rate').value, round: document.getElementById('rev-round').value, rows: rows, w: Math.round(r.width), h: Math.round(r.height)}; }""")
-        check('역산', '역산 카드 존재 · 목표 원가율/올림 값 = 25% / 100원 · 메뉴별 권장가 목록 표시', rev['exists'] and rev['rate'] == '25' and rev['round'] == '100' and len(rev['rows']) > 0, rev)
+        check('역산', '역산 카드 존재 · 목표 원가율/올림 값 = 25% / 100원 · 메뉴별 권장가/현실 경고 목록 표시', rev['exists'] and rev['rate'] == '25' and rev['round'] == '100' and len(rev['rows']) > 0, rev)
 
-        # 권장가 정확성: 각 메뉴에 대해 revPrice(cost, 25, 100)
+        # 권장가 정확성: 각 메뉴에 대해 revPrice(cost, 25, 100) — 1.5배 초과(비현실) 메뉴는 권장가 대신 경고 + 원가 절감액(v7)
         exp_rows = pg.evaluate("""() => { const cn = window.__costnote; const s = cn.getState();
-            return s.menus.map(m => { const c = cn.computeMenu(m); return {name: m.name, rec: c.computable ? cn.revPrice(c.cost, s.targetRate, cn.revUnit()) : 0, cost: c.cost}; }).filter(x => x.rec > 0); }""")
+            return s.menus.map(m => { const c = cn.computeMenu(m); const rec = c.computable ? cn.revPrice(c.cost, s.targetRate, cn.revUnit()) : 0; return {name: m.name, rec: rec, cost: c.cost, price: c.price, unreal: rec > 0 && cn.isUnrealRec(rec, c.price)}; }).filter(x => x.rec > 0); }""")
         ok_rows = len(exp_rows) == len(rev['rows'])
         for e, r in zip(exp_rows, rev['rows']):
-            if e['name'] != r['name'] or r['rec'].replace(',', '') != '₩%d' % e['rec']:
+            if e['name'] != r['name']:
                 ok_rows = False
-        check('역산', '메뉴별 권장 판매가 = ⌈원가 ÷ 25% ÷ 100⌉×100 (전 메뉴 일치)', ok_rows, {'exp': exp_rows, 'rows': rev['rows']})
+            elif e['unreal']:
+                if not (r['unreal'] and r['rec'] == '' and '비현실' in r['warn'] and '−₩' in r['fix'] and r['btn'] is False):
+                    ok_rows = False
+            elif r['rec'].replace(',', '') != '₩%d' % e['rec']:
+                ok_rows = False
+        check('역산', '메뉴별 권장 판매가 = ⌈원가 ÷ 25% ÷ 100⌉×100 · 1.5배 초과 메뉴(딸기라떼)는 권장가 대신 비현실 경고+원가 절감액', ok_rows and any(r['unreal'] for r in rev['rows']), {'exp': exp_rows, 'rows': rev['rows']})
 
-        # 적용 버튼은 '올려야 할 메뉴'(up)에만 — 여유 있는 메뉴엔 없음
-        ok_btn = all((r['btn'] == r['up']) for r in rev['rows']) and any(r['up'] for r in rev['rows']) and any(not r['up'] for r in rev['rows'])
-        check('역산', '[이 가격 적용] 버튼은 권장가가 현재가보다 높은(올려야 하는) 메뉴에만 · 여유 있는 메뉴엔 버튼 없음(가격 인하 오조언 방지)',
-              ok_btn and all((r['btn'] == ('권장가까지' in r['badge'])) for r in rev['rows']), rev['rows'])
+        # 적용 버튼은 '현실적인 올려야 할 메뉴'(up, not unreal)에만 — 여유 있는 메뉴·비현실 메뉴엔 없음
+        ok_btn = all((r['btn'] == (r['up'] and not r['unreal'])) for r in rev['rows']) and any(not r['up'] for r in rev['rows'])
+        check('역산', '[이 가격 적용] 버튼은 현실적인 올려야 할 메뉴에만 · 여유 있는 메뉴·비현실 경고 메뉴엔 버튼 없음(가격 인하·과도 인상 오조언 방지)',
+              ok_btn and all((r['btn'] == ('권장가까지' in r['badge'])) for r in rev['rows'] if not r['unreal']), rev['rows'])
 
         # 직접 원가 입력
         pg.fill('#rev-cost', '1120'); pg.wait_for_timeout(250)
@@ -229,7 +234,9 @@ def main():
         # 25로 복귀
         pg.fill('#rev-rate', '25'); pg.wait_for_timeout(400)
 
-        # 적용 버튼
+        # 적용 버튼 — 비현실 권장가(딸기라떼 5,500→10,200)는 버튼이 없으므로, 현실 범위(현재가 7,000)로 올린 경우만 적용 버튼이 뜬다
+        pg.evaluate("""() => { const cn = window.__costnote; const s = cn.getState(); const m = s.menus.find(x => x.name === '딸기라떼'); m.price = 7000; cn.renderAll(); cn.renderRevCard(); }""")
+        pg.wait_for_timeout(400)
         apply = pg.evaluate("""() => {
           const rows = [...document.querySelectorAll('#rev-list .rev-item')];
           const r = rows.find(x => x.querySelector('[data-act="rev-apply"]'));
@@ -242,7 +249,7 @@ def main():
           const rec = parseInt(r.querySelector('.ri-price').innerText.replace(/[^0-9]/g, ''), 10);
           return {name: name, price: m.price, rec: rec}; }""")
         pg.wait_for_timeout(500)
-        check('역산', '[이 가격 적용] → 올려야 하는 메뉴(딸기라떼) 판매가가 권장가로 오름(5,500→10,200)', apply and apply['name'] == '딸기라떼' and apply['price'] == apply['rec'] == 10200, apply)
+        check('역산', '[이 가격 적용] → 현실 범위(7,000원) 딸기라떼 판매가가 권장가로 오름(7,000→10,200)', apply and apply['name'] == '딸기라떼' and apply['price'] == apply['rec'] == 10200, apply)
         toast_ok = pg.evaluate("() => !document.getElementById('toast').hidden && document.getElementById('toast').innerText.indexOf('판매가를') >= 0")
         check('역산', '적용 후 토스트 표시', toast_ok)
 

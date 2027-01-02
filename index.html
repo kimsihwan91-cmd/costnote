@@ -335,7 +335,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 /* tab 4 */
 .card .card-t{margin:0 0 4px;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
 .card .btn{margin-top:12px}
-#summary-text{min-height:172px;font-size:13.5px;line-height:1.65;color:var(--ink);font-variant-numeric:tabular-nums}
+#summary-text{min-height:172px;font-size:16px;line-height:1.55;color:var(--ink);font-variant-numeric:tabular-nums}
 .tab4 .hint{margin-top:0}
 
 /* ===== 원가노트: 업종 프리셋 · 카테고리 관리 · 양식 모달 ===== */
@@ -721,6 +721,32 @@ a.btn{text-decoration:none}
   .sim-pct{grid-template-columns:repeat(4,64px)}
   .pack-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 }
+/* ===== v7: 저장·백업 상단 배너 · 가격 현실성 경고 · 입력칸 확대 ===== */
+.save-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 18px 0;padding:7px 8px 7px 11px;border-radius:12px;background:var(--line-soft);color:var(--muted);font-size:11px;font-weight:700;line-height:1.3;min-width:0}
+.save-banner .sb-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.save-banner .sb-chip{flex:none;border:none;border-radius:999px;background:var(--orange);color:var(--on-orange);font-family:inherit;font-size:11.5px;font-weight:800;padding:0 11px;min-height:32px;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.save-banner .sb-chip:active{transform:scale(.97)}
+.rev-item.unreal{border-color:var(--coral);background:var(--coral-soft)}
+.rev-item .ri-warn{grid-column:1 / -1;display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:var(--coral);line-height:1.4}
+.rev-item .ri-warn span{font-size:10.5px;font-weight:700;white-space:nowrap}
+.rev-item .ri-fix{grid-column:1 / -1;font-size:11px;font-weight:600;color:var(--ink);line-height:1.45;word-break:keep-all}
+.rev-item .ri-fix b{color:var(--coral);font-weight:800;font-variant-numeric:tabular-nums}
+.dd-rec.warn{flex-direction:column;align-items:flex-start;gap:2px;background:var(--coral-soft);color:var(--coral)}
+.dd-rec.warn b{white-space:normal;font-size:12px}
+.dd-rec.warn span{text-align:left;font-size:10.5px;line-height:1.45;white-space:normal}
+.alert-menu.is-unreal{border-color:var(--coral)}
+.am-unreal{display:block;margin-top:3px;font-size:11px;font-weight:700;color:var(--coral);line-height:1.45;word-break:keep-all}
+.advice.coral{background:var(--coral-soft);color:var(--coral)}
+/* v7: 모바일 입력칸 — 높이 44px 이상 · 글자 16px (iOS 자동 확대 방지) */
+.ing-adder .add-sel{height:44px;font-size:16px}
+.ing-adder .add-qty{height:44px;font-size:16px}
+.settle-opts select,.settle-opts input{height:44px;font-size:16px}
+.ds-row .ds-inp{height:44px;font-size:16px}
+.edit-grid .inp{height:44px}
+.qty-inline input{height:44px;font-size:16px}
+@media (min-width:1024px){
+  .save-banner{margin:10px auto 0;max-width:1220px;width:calc(100% - 64px)}
+}
 </style>
 </head>
 <body>
@@ -752,7 +778,7 @@ a.btn{text-decoration:none}
       <div class="row"><span>목표 초과</span><b id="sb-over">–</b></div>
     </div>
     <div class="sb-foot">무료 · 오프라인 · 서버 전송 없음</div>
-    <a class="sb-buy" href="https://kimsihwan.gumroad.com/l/costnote" target="_blank" rel="noopener noreferrer">📦 평생 소장 패키지 <b>$4.99</b> ↗</a>
+    <a class="sb-buy" href="https://kimsihwan.gumroad.com/l/costnote" target="_blank" rel="noopener noreferrer">📦 웹은 무료 · <b>$4.99</b> 엑셀·CSV·오프라인 평생 패키지 ↗</a>
   </aside>
 
   <div class="main-wrap">
@@ -768,9 +794,14 @@ a.btn{text-decoration:none}
     </header>
     <a class="buy-strip" id="buy-strip" href="https://kimsihwan.gumroad.com/l/costnote" target="_blank" rel="noopener noreferrer" aria-label="원가노트 평생 소장 패키지 Gumroad $4.99">
       <span class="buy-ico" aria-hidden="true">📦</span>
-      <span class="buy-tx"><b>평생 소장 패키지 · $4.99</b><span>오프라인 HTML · 양식 4종 · 빠른 시작 PDF</span></span>
+      <span class="buy-tx"><b>웹은 무료 · $4.99 평생 패키지</b><span>엑셀·CSV·오프라인 HTML + 업데이트 포함</span></span>
       <span class="buy-go">Gumroad ↗</span>
     </a>
+    <!-- v7: 저장·백업 1줄 배너 — 이 기기 브라우저에만 저장됨 · 원탭 JSON 백업 -->
+    <div class="save-banner" id="save-banner" role="note">
+      <span class="sb-tx">💾 이 기기 브라우저에만 저장 · 캐시 삭제 시 유실</span>
+      <button id="btn-backup-top" class="sb-chip" type="button">JSON 백업</button>
+    </div>
     <div class="preset-bar" id="preset-bar" role="group" aria-label="업종 프리셋"></div>
     <div id="ex-banner" class="ex-banner" hidden>
       <span><b>예시 데이터</b>로 계산 중 · 실제 매장 자료가 아닙니다</span>
@@ -988,7 +1019,7 @@ a.btn{text-decoration:none}
             <!-- 단가 인상 감지 -->
             <div class="card alert-card" id="alert-card">
               <h3 class="card-t">📈 단가 인상 감지</h3>
-              <p class="hint">이전 단가표(또는 저장한 스냅샷)와 새 발주서를 비교해 <b>오른 재료 Top 5 · 영향받는 메뉴 · 권장 판매가</b>를 찾아요.</p>
+              <p class="hint">이전 단가표(또는 저장한 스냅샷)와 새 발주서를 비교해 <b>오른 재료 Top 5 · 영향받는 메뉴 · 권장 판매가</b>를 찾아요. 권장가가 현재가의 1.5배를 넘으면 <b>가격 인상 대신 재료비 절감액</b>으로 안내해요.</p>
               <div class="alert-actions">
                 <button id="btn-snap" class="btn outline" type="button">📸 이전 단가 스냅샷 저장</button>
                 <button id="btn-alert-sample" class="btn soft" type="button">🧪 샘플로 체험</button>
@@ -1040,7 +1071,7 @@ a.btn{text-decoration:none}
                 <span class="hint">아래 메뉴 카드에서 채널을 바꿔 비교해요</span>
                 <button id="btn-deliv-reset" class="btn ghost" type="button">기본값으로</button>
               </div>
-              <p class="deliv-tax">부가세(별도 표기 요금제)·광고비·사장님이 부담한 할인 쿠폰은 빼지 않은 참고 계산이에요. 매장 판매는 수수료 0원. 권장가는 식재료+수수료+배달비 합계가 목표 원가율이 되는 최소 판매가(100원 올림)예요. <b>기타 %</b>는 광고·프로모션·사장님 부담 쿠폰·조정처럼 매출에 비례해 빠지는 공제 몫이고, 정산서 검산으로 채우면 실측값이 들어가요.</p>
+              <p class="deliv-tax">부가세(별도 표기 요금제)·광고비·사장님이 부담한 할인 쿠폰은 빼지 않은 참고 계산이에요. 매장 판매는 수수료 0원. 권장가는 식재료+수수료+배달비 합계가 목표 원가율이 되는 최소 판매가(100원 올림)예요. 그 가격이 현재가의 1.5배를 넘으면 권장가 대신 <b>현실 상한 경고 + 재료비 절감액</b>을 보여줘요. <b>기타 %</b>는 광고·프로모션·사장님 부담 쿠폰·조정처럼 매출에 비례해 빠지는 공제 몫이고, 정산서 검산으로 채우면 실측값이 들어가요.</p>
             </div>
 
             <div id="empty-results" class="empty" hidden>
@@ -1094,7 +1125,7 @@ a.btn{text-decoration:none}
           <div class="col-right">
             <div class="card buy-card" id="buy-card">
               <h3 class="card-t">📦 평생 소장 패키지 · $4.99</h3>
-              <p class="hint">이 웹앱은 무료로 계속 쓸 수 있어요. 파일로 소장하고 싶을 때만 받으면 돼요.</p>
+              <p class="hint"><b>웹은 무료</b>로 계속 쓸 수 있어요 · <b>$4.99는 엑셀/CSV·오프라인 HTML 평생 패키지 + 업데이트 포함</b>이라 파일로 소장하고 싶을 때만 받으면 돼요.</p>
               <ul class="buy-feats">
                 <li>오프라인 HTML — 인터넷 없이 더블클릭으로 실행</li>
                 <li>표준 엑셀·CSV 양식 4종 (발주·레시피)</li>
@@ -2141,6 +2172,23 @@ function revPrice(cost, rate, unit){
   if(!(c0 > 0) || !(r > 0)) return 0;
   return Math.ceil((c0 / (r / 100)) / u) * u;
 }
+/* ===== v7: 가격 추천 현실성 가드 =====
+   목표 원가율을 맞추는 권장가가 현재 판매가의 1.5배를 넘으면 '권장 판매가' 대신
+   현실 상한 경고 + 현재 가격 기준 목표 원가 절감액을 안내한다. */
+var PRICE_CAP_MULT = 1.5;
+function isUnrealRec(rec, price){ return rec > 0 && price > 0 && rec > price * PRICE_CAP_MULT + 0.5; }
+function costCutFor(cost, price, rate){
+  var maxCost = (price > 0 && rate > 0) ? price * (rate / 100) : 0;
+  return {maxCost: maxCost, cut: Math.max(0, Math.ceil(num(cost) - maxCost))};
+}
+function delivCutFor(cost, price, chId){
+  var ch = state.delivery.channels[chId] || state.delivery.channels.store;
+  var t = +state.targetRate || 0;
+  var pct = (+ch.rate || 0) + (+ch.pay || 0) + (+ch.extra || 0), fee = +ch.fee || 0;
+  var maxCost = (price > 0) ? (price * (t / 100) - price * (pct / 100) - fee) : 0;
+  return {maxCost: maxCost, cut: Math.max(0, Math.ceil(num(cost) - maxCost)), possible: maxCost > 0};
+}
+function recMultText(rec, price){ return (price > 0 ? (rec / price) : 0).toFixed(1); }
 
 function resolveIng(ing){
   if(ing.link){ var o = findOrder(ing.link); if(o) return o; }
@@ -2209,6 +2257,12 @@ function deliveryBoxInner(m, c){
   var recHTML;
   if(!d.feasible){
     recHTML = '<div class="dd-rec bad"><b>권장가 계산 불가</b><span>수수료 ' + fmtNum(d.pct) + '% ≥ 목표 원가율 ' + state.targetRate + '%</span></div>';
+  } else if(isUnrealRec(d.rec, c.price)){
+    var dc = delivCutFor(c.cost, c.price, active);
+    var fixTxt = dc.possible
+      ? ('현재가 기준 재료비 −₩' + fmt(dc.cut) + ' (₩' + fmt(c.cost) + ' → ₩' + fmt(Math.round(dc.maxCost)) + ') 줄이면 목표 ' + state.targetRate + '% 달성')
+      : ('현재가에선 재료비 0원이어도 목표 달성 불가 — 배달 전용 가격·배달비/수수료 조정 필요');
+    recHTML = '<div class="dd-rec warn"><b>⚠ 가격만 올리면 비현실적 — 레시피·배달 구성/옵션 조정 권장</b><span>목표 ' + state.targetRate + '%면 현재가의 ' + recMultText(d.rec, c.price) + '배 필요 · ' + fixTxt + '</span></div>';
   } else {
     var diff = d.rec - c.price;
     recHTML = '<div class="dd-rec"><b>권장 배달 판매가 ₩' + fmt(d.rec) + '</b><span>' + (diff > 0 ? '현재가 +₩' + fmt(diff) : '현재가로 목표 달성') + '</span></div>';
@@ -2222,7 +2276,7 @@ function deliveryBoxInner(m, c){
   var rows = '<div class="dc-row dc-head"><span>채널</span><span>실수령</span><span>실마진율</span><span>권장가</span></div>' +
     DELIV_CH_IDS.map(function(id){
       var x = delivCalc(c, id);
-      var recTxt = x.feasible ? ('₩' + fmt(x.rec)) : '—';
+      var recTxt = x.feasible ? (isUnrealRec(x.rec, c.price) ? '⚠ 비현실' : ('₩' + fmt(x.rec))) : '—';
       return '<button class="dc-row' + (id === active ? ' on' : '') + '" type="button" data-act="deliv-tab" data-ch="' + id + '">' +
         '<b>' + DELIV_CH_LABELS[id] + '</b><span>₩' + fmt(x.net) + '</span><span class="' + x.cls + '">' + x.marginRate.toFixed(1) + '%</span><span>' + recTxt + '</span></button>';
     }).join('');
@@ -2708,9 +2762,11 @@ function buildAlertMenus(increased){
     if(!(newCost > oldCost + 0.001)) return;
     var t = state.targetRate;
     var newRate = newCost / price * 100;
+    var recP = Math.ceil(((newCost / (t / 100)) / 100)) * 100;
+    var ach = costCutFor(newCost, price, t);
     out.push({menuId:m.id, name:m.name, price:price, oldCost:oldCost, newCost:newCost,
       oldRate: oldCost / price * 100, newRate:newRate,
-      recPrice: Math.ceil(((newCost / (t / 100)) / 100)) * 100,
+      recPrice: recP, unreal: isUnrealRec(recP, price), cut: ach.cut, maxCost: ach.maxCost,
       over: newRate > t + 0.0001});
   });
   out.sort(function(a, b){
@@ -2800,11 +2856,19 @@ function renderAlertResult(){
     menusHTML = '<div class="alert-menus">' + menus.map(function(mm){
       var badge = mm.over ? '<span class="badge coral">목표 ' + state.targetRate + '% 초과</span>' : '<span class="badge green">목표 이내</span>';
       var diff = mm.recPrice - mm.price;
-      var rec = '<b>₩' + fmt(mm.recPrice) + '</b>' + (diff > 0 ? ' <span>(현재가 +₩' + fmt(diff) + ')</span>' : ' <span>(현재가 유지 OK)</span>');
-      var priceBtn = diff > 0 ? '<div class="am-foot"><button class="btn soft am-price-btn" type="button" data-act="alert-apply-price" data-menu="' + mm.menuId + '" data-price="' + mm.recPrice + '">권장가 적용</button></div>' : '';
-      return '<div class="alert-menu" data-menu="' + mm.menuId + '">' +
+      var rec, priceBtn = '', unrealCls = '';
+      if(mm.unreal){
+        unrealCls = ' is-unreal';
+        rec = '<span class="am-unreal">⚠ 가격만 올리면 비현실적 — 레시피·배달 구성/옵션 조정 권장 · 목표 ' + state.targetRate + '%면 현재가의 ' + recMultText(mm.recPrice, mm.price) + '배 필요 · 현재가 기준 재료비 <b>−₩' + fmt(mm.cut) + '</b> (₩' + fmt(mm.newCost) + ' → ₩' + fmt(Math.round(mm.maxCost)) + ') 줄이면 목표 달성</span>';
+        priceBtn = '';
+      } else {
+        rec = '<b>₩' + fmt(mm.recPrice) + '</b>' + (diff > 0 ? ' <span>(현재가 +₩' + fmt(diff) + ')</span>' : ' <span>(현재가 유지 OK)</span>');
+        priceBtn = diff > 0 ? '<div class="am-foot"><button class="btn soft am-price-btn" type="button" data-act="alert-apply-price" data-menu="' + mm.menuId + '" data-price="' + mm.recPrice + '">권장가 적용</button></div>' : '';
+      }
+      return '<div class="alert-menu' + unrealCls + '" data-menu="' + mm.menuId + '"' + (mm.unreal ? ' data-unreal="1"' : '') + '>' +
         '<div class="am-top"><b class="am-name">' + esc(mm.name) + '</b>' + badge + '</div>' +
-        '<div class="am-sub">원가율 ' + mm.oldRate.toFixed(1) + '% → <b class="' + (mm.over ? 'coral' : 'green') + '">' + mm.newRate.toFixed(1) + '%</b> · 권장 판매가 ' + rec + '</div>' +
+        '<div class="am-sub">원가율 ' + mm.oldRate.toFixed(1) + '% → <b class="' + (mm.over ? 'coral' : 'green') + '">' + mm.newRate.toFixed(1) + '%</b>' + (mm.unreal ? '' : (' · 권장 판매가 ' + rec)) + '</div>' +
+        (mm.unreal ? rec : '') +
         priceBtn +
       '</div>';
     }).join('') + '</div>';
@@ -3183,6 +3247,10 @@ function adviceFor(c){
   var need = c.cost / (t / 100);
   var rec = revPrice(c.cost, t, revUnit());
   if(c.price + 0.001 < need){
+    if(isUnrealRec(rec, c.price)){
+      var cc = costCutFor(c.cost, c.price, t);
+      return {cls:'coral', html:'⚠ 가격만 올리면 비현실적 — 레시피·배달 구성/옵션 조정 권장<br>목표 ' + t + '%면 현재가의 <b>' + recMultText(rec, c.price) + '배</b> 필요 · 현재가 기준 재료비 <b>−₩' + fmt(cc.cut) + '</b> (₩' + fmt(c.cost) + ' → ₩' + fmt(Math.round(cc.maxCost)) + ') 줄이면 목표 달성'};
+    }
     return {cls:'amber', html:'이 메뉴는 <b>+' + fmt(rec - c.price) + '원</b> 올려야 ' + t + '% 맞춰요 → <b>' + fmt(rec) + '원</b>'};
   }
   return {cls:'green', html:'목표 ' + t + '% 충족 · 여유 <b>' + fmt(Math.floor(c.price - need)) + '원</b>'};
@@ -3286,6 +3354,15 @@ function revItemHTML(x, t, unit){
   var rec = revPrice(c.cost, t, unit);
   var diff = rec - c.price;
   var up = diff > 0.5;
+  if(up && isUnrealRec(rec, c.price)){
+    var cc = costCutFor(c.cost, c.price, t);
+    return '<div class="rev-item unreal" data-id="' + m.id + '" data-unreal="1">' +
+      '<div><div class="ri-name">' + esc(m.name || '이름 없음') + '</div>' +
+        '<div class="ri-sub">현재 ₩' + fmt(c.price) + ' · 원가 ₩' + fmt(c.cost) + ' (' + c.rate.toFixed(1) + '%)</div></div>' +
+      '<div class="ri-warn"><b>⚠ 가격만 올리면 비현실적</b><span>현재가의 ' + recMultText(rec, c.price) + '배 필요</span></div>' +
+      '<div class="ri-fix">레시피·배달 구성/옵션 조정 권장 · 현재가 기준 재료비 <b>−₩' + fmt(cc.cut) + '</b> (₩' + fmt(c.cost) + ' → ₩' + fmt(Math.round(cc.maxCost)) + ') 줄이면 목표 ' + t + '% 달성</div>' +
+    '</div>';
+  }
   var badge = up ? ('권장가까지 +₩' + fmt(diff)) : (diff < -0.5 ? ('현재가가 ₩' + fmt(-diff) + ' 여유') : '권장가와 같음');
   return '<div class="rev-item' + (up ? ' up' : '') + '" data-id="' + m.id + '">' +
     '<div><div class="ri-name">' + esc(m.name || '이름 없음') + '</div>' +
@@ -4464,6 +4541,8 @@ function bind(){
   $('#btn-copy-csv').addEventListener('click', copyReportCSV);
   $('#btn-copy').addEventListener('click', copySummary);
   $('#btn-backup').addEventListener('click', exportBackupJSON);
+  var btnBackupTop = $('#btn-backup-top');
+  if(btnBackupTop) btnBackupTop.addEventListener('click', exportBackupJSON);
   var fileBackup = $('#file-backup');
   if(fileBackup) fileBackup.addEventListener('change', function(e){
     var f = e.target.files && e.target.files[0];
@@ -4759,7 +4838,8 @@ function init(){
   bindV6();
   renderPack();
   syncControls();
-  setTab(state.tab || 1);
+  /* v7: 첫 화면은 항상 1단계(발주)부터 — 저장된 탭 값 때문에 2단계 레시피로 열리지 않게 */
+  setTab(1);
   var hm = /^#tab([1-4])$/.exec(location.hash || '');
   if(hm) setTab(+hm[1]);
   renderAll();
@@ -4795,6 +4875,7 @@ window.__costnote = {
   getSettleResult:function(){ return settleResult; },
   isTaxable:isTaxable, orderCostUnit:orderCostUnit, supplyOf:supplyOf, vatOf:vatOf,
   revPrice:revPrice, revUnit:revUnit, renderRevCard:renderRevCard, addOrderObj:addOrderObj, findMenu:findMenu,
+  isUnrealRec:isUnrealRec, costCutFor:costCutFor, delivCutFor:delivCutFor, PRICE_CAP_MULT:PRICE_CAP_MULT, recMultText:recMultText,
   diagData:diagData, renderDiag:renderDiag, gotoMenu:gotoMenu,
   simCompute:simCompute, simMenu:simMenu, simOrders:simOrders, renderSim:renderSim, getSim:function(){ return sim; }, setSim:function(t, p){ sim.target = t || 'all'; sim.pct = +p || 0; },
   PACK_SETS:PACK_SETS, addPackSet:addPackSet, renderPack:renderPack, orderCostUnit:orderCostUnit

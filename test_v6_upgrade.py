@@ -104,8 +104,8 @@ def main():
     # ---------------- static ----------------
     html = open(ROOT + '/index.html', encoding='utf-8').read()
     sw = open(ROOT + '/sw.js', encoding='utf-8').read()
-    check('정적', "sw.js VERSION 'costnote-v6' · 캐시 이름 = VERSION · 이전 v5 문자열 없음",
-          "var VERSION = 'costnote-v6';" in sw and 'var CACHE = VERSION;' in sw and 'v5-font1' not in sw)
+    check('정적', "sw.js VERSION 'costnote-v7'(v6 회귀) · 캐시 이름 = VERSION · 이전 v5 문자열 없음",
+          "var VERSION = 'costnote-v7';" in sw and 'var CACHE = VERSION;' in sw and 'v5-font1' not in sw)
     check('정적', 'v6 DOM: #diag-banner(#diag-main·#diag-stats·#diag-pick) · #pack-card(#pack-btns) · #sim-card(#sim-target·#sim-pct·#sim-result)',
           all(x in html for x in ['id="diag-banner"', 'id="diag-main"', 'id="diag-stats"', 'id="diag-pick"', 'id="pack-card"', 'id="pack-btns"', 'id="sim-card"', 'id="sim-target"', 'id="sim-pct"', 'id="sim-result"']))
     check('정적', 'v6 JS: diagData·renderDiag·gotoMenu·simCompute·simMenu·addPackSet·PACK_SETS(3세트: ice/hot/dessert) · 원본 미변경 안내',

@@ -329,10 +329,10 @@ def main():
           const b = c.querySelector('.deliv-box');
           const rows = [...b.querySelectorAll('.dc-row:not(.dc-head)')].map(r => r.innerText.replace(/\\s+/g,' ').trim());
           return {text: b.innerText.replace(/\\s+/g,' '), rows, onTab: (b.querySelector('.dt-btn.on') || {}).innerText || ''}; }""")
-        check('반영', '메뉴 카드 배달 섹션 — 배민 탭 활성 · 실수령 ₩649 · -9.0% · 권장 ₩75,300 · 안내에 "기타 6.22%" 표기',
-              box['onTab'] == '배민' and '₩649' in box['text'] and '-9.0%' in box['text'] and '₩75,300' in box['text'] and '기타 6.22%' in box['text'], box)
-        check('반영', '5채널 비교표 — 배민 행 "배민 ₩649 -9.0% ₩75,300" · 다른 채널은 기존 기본값 그대로',
-              len(box['rows']) == 5 and any(r.startswith('배민 ₩649') and '₩75,300' in r for r in box['rows']) and
+        check('반영', '메뉴 카드 배달 섹션 — 배민 탭 활성 · 실수령 ₩649 · -9.0% · 비현실 권장가 대신 상한 경고(₩75,300 미노출) · 안내에 "기타 6.22%" 표기',
+              box['onTab'] == '배민' and '₩649' in box['text'] and '-9.0%' in box['text'] and '⚠ 가격만 올리면 비현실적' in box['text'] and '₩75,300' not in box['text'] and '기타 6.22%' in box['text'], box)
+        check('반영', '5채널 비교표 — 배민 행 "배민 ₩649 -9.0% ⚠ 비현실"(비현실 권장가 ₩75,300 미노출) · 다른 채널은 기존 기본값 그대로',
+              len(box['rows']) == 5 and any(r.startswith('배민 ₩649') and '⚠ 비현실' in r and '₩75,300' not in r for r in box['rows']) and
               any(r.startswith('요기요') and '₩1,465' in r for r in box['rows']), box['rows'])
         ov = overflow_x(pg)
         check('모바일', '반영 후 가로 오버플로 0px', ov['over'] == 0, ov)

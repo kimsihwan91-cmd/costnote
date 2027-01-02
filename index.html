@@ -667,6 +667,60 @@ a.btn{text-decoration:none}
 .rev-item.up .ri-badge{color:var(--amber)}
 .rev-item .ri-apply{grid-column:1 / -1;justify-self:end;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:800;font-family:inherit;min-height:34px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rev-item .ri-apply:active{background:var(--line-soft)}
+
+/* ===== v6: 시작 진단 배너 · 재료 인상 시뮬레이터 · 포장재 세트 ===== */
+.diag-banner{margin:8px 18px 0}
+.db-btn{display:flex;flex-direction:column;gap:3px;width:100%;padding:9px 12px 10px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.db-btn:active{transform:scale(.995)}
+.db-row{display:flex;align-items:center;gap:8px;width:100%;min-width:0}
+.db-k{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.db-stats{flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-stats b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.db-stats b.c{color:var(--coral)}
+.db-go{flex:none;font-size:13px;font-weight:800;color:var(--orange)}
+.db-pick{display:block;font-size:12px;font-weight:700;color:var(--muted);line-height:1.4;word-break:keep-all}
+.db-pick b{color:var(--ink);font-weight:800}
+.db-pick.is-deg{color:var(--coral)}
+.db-pick.is-deg b{color:var(--coral)}
+.pack-card .hint{margin-top:0}
+.pack-card .hint b{color:var(--ink);font-weight:800}
+.pack-btns{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+.pack-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:8px 11px;border:1px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pack-btn:active{background:var(--line-soft)}
+.pk-ic{flex:none;width:32px;height:32px;border-radius:10px;background:var(--card);display:grid;place-items:center;font-size:17px;line-height:1;border:1px solid var(--line)}
+.pk-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.3}
+.pk-tx b{font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-tx em{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-add{flex:none;font-size:17px;font-weight:800;color:var(--orange)}
+.sim-card .hint{margin-top:0}
+.sim-card .hint b{color:var(--ink);font-weight:800}
+.sim-ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+.sim-ctl .f>span:first-child{font-size:11px;font-weight:800;color:var(--muted)}
+.sim-ctl .inp{width:100%}
+.sim-pct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sp-btn{min-height:42px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font-family:inherit;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-btn.on{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
+.sim-empty{margin:11px 0 0;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5}
+.sim-sum{margin-top:11px;padding:10px 12px;border-radius:13px;background:var(--orange-soft);color:var(--orange);font-size:12px;font-weight:700;line-height:1.45}
+.sim-sum b{display:block;font-size:13px;font-weight:800;letter-spacing:-.01em}
+.sim-sum em{font-style:normal;color:var(--coral);font-weight:800}
+.sim-table{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.sim-row{padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:var(--field)}
+.sim-row.is-deg{border-color:var(--coral);background:var(--coral-soft)}
+.sim-r1{display:flex;align-items:center;gap:6px;min-width:0}
+.sim-r1 b{font-size:13px;font-weight:800;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sim-badge{flex:none;margin-left:auto;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;white-space:nowrap;background:var(--amber-soft);color:var(--amber)}
+.sim-badge.deg{background:var(--coral);color:#fff}
+.sim-figs{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:3px;font-size:11px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.45}
+.sim-figs b{color:var(--ink);font-weight:800}
+.sim-row.is-deg .sim-figs b{color:var(--coral)}
+.res.is-focus{outline:2px solid var(--orange);outline-offset:2px}
+@media (min-width:1024px){
+  .diag-banner{margin:18px auto 0;max-width:1220px;width:calc(100% - 64px)}
+  .sim-ctl{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  .sim-pct{grid-template-columns:repeat(4,64px)}
+  .pack-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+}
 </style>
 </head>
 <body>
@@ -722,6 +776,13 @@ a.btn{text-decoration:none}
       <span><b>예시 데이터</b>로 계산 중 · 실제 매장 자료가 아닙니다</span>
       <button id="btn-ex-clear" type="button">지우기</button>
     </div>
+    <!-- v6: 시작 진단 요약 배너 (누르면 먼저 손볼 메뉴로 이동) -->
+    <div id="diag-banner" class="diag-banner" hidden>
+      <button class="db-btn" id="diag-main" type="button" aria-label="진단 요약 — 먼저 손볼 메뉴로 이동">
+        <span class="db-row"><span class="db-k">진단</span><span class="db-stats" id="diag-stats"></span><span class="db-go" aria-hidden="true">→</span></span>
+        <span class="db-pick" id="diag-pick"></span>
+      </button>
+    </div>
 
     <main>
       <!-- ============ TAB 1 ============ -->
@@ -741,16 +802,23 @@ a.btn{text-decoration:none}
                 <label class="f f-amount"><span>총 금액</span><input id="qo-amount" class="inp" type="number" inputmode="numeric" step="1" min="0" placeholder="32000"></label>
                 <button id="btn-quick-order" class="btn primary qadd-btn" type="button">추가</button>
               </div>
-              <label class="tax-check" for="qo-tax"><input id="qo-tax" type="checkbox"><span>과세 품목 (부가세 10% 포함 금액) <em>— 체크하면 공급가액(금액 ÷ 1.1)으로 원가 계산</em></span></label>
+              <label class="tax-check" for="qo-tax"><input id="qo-tax" type="checkbox"><span>과세 품목 <em>— 부가세 10% 포함 금액이면 체크</em></span></label>
               <p class="hint" id="qo-msg" hidden></p>
             </div>
 
             <div class="card tpl-card">
-              <div class="tpl-txt"><b>엑셀로 한 번에</b><span>표준 양식(.xlsx·.csv) 받아서 채워 올리면 기존 목록에 더해져요 · 다운로드가 막히면 복사해서 붙여넣기</span></div>
+              <div class="tpl-txt"><b>엑셀로 한 번에</b><span>양식(.xlsx·.csv)을 채워 올리면 기존 목록에 더해져요</span></div>
               <div class="btn-row">
                 <button id="btn-tpl-order" class="btn soft tpl-open" data-tpl="order" type="button">📥 발주 양식 (.xlsx·.csv)</button>
                 <label class="btn soft file-btn" for="file-order-tpl">📤 양식 파일 올리기<input id="file-order-tpl" type="file" accept=".csv,.xlsx,.xls,text/csv" hidden></label>
               </div>
+            </div>
+
+            <!-- v6: 포장재 세트 원탭 추가 -->
+            <div class="card pack-card" id="pack-card">
+              <h3 class="card-t">📦 포장재 세트 한 번에 넣기</h3>
+              <p class="hint">컵·뚜껑·빨대처럼 같이 사는 품목을 묶음으로 넣어요. <b>가격은 기본 예시값</b>이니 실제 발주 단가로 고쳐 쓰세요.</p>
+              <div class="pack-btns" id="pack-btns"></div>
             </div>
 
             <details class="fold" id="fold-order">
@@ -810,7 +878,7 @@ a.btn{text-decoration:none}
             </div>
 
             <div class="card tpl-card">
-              <div class="tpl-txt"><b>엑셀로 한 번에</b><span>메뉴·판매가·재료·사용량을 양식(.xlsx·.csv)에 적어서 올리면 끝 · 다운로드가 막히면 복사해서 붙여넣기</span></div>
+              <div class="tpl-txt"><b>엑셀로 한 번에</b><span>메뉴·판매가·재료·사용량을 양식(.xlsx·.csv)에 적어 올리면 끝</span></div>
               <div class="btn-row">
                 <button id="btn-tpl-recipe" class="btn soft tpl-open" data-tpl="recipe" type="button">📥 레시피 양식 (.xlsx·.csv)</button>
                 <label class="btn soft file-btn" for="file-recipe-tpl">📤 레시피 파일 올리기<input id="file-recipe-tpl" type="file" accept=".csv,.xlsx,.xls,text/csv" hidden></label>
@@ -886,7 +954,7 @@ a.btn{text-decoration:none}
             <!-- v5: 목표 원가율 → 권장 판매가 역산 -->
             <div class="card rev-card" id="rev-card">
               <h3 class="card-t">🎯 목표 원가율 → 권장 판매가 역산</h3>
-              <p class="hint" style="margin-top:6px">목표 원가율을 정하면 1개 원가에서 <b>필요한 판매가</b>를 거꾸로 계산해요. 위 슬라이더와 같은 목표 원가율을 써요.</p>
+              <p class="hint" style="margin-top:6px">1개 원가에서 <b>필요한 판매가</b>를 거꾸로 계산해요 · 위 목표 원가율과 같은 값을 써요.</p>
               <div class="rev-ctl">
                 <label class="f" for="rev-rate"><span>목표 원가율</span><span class="won-wrap"><input id="rev-rate" class="inp" type="number" inputmode="decimal" min="15" max="50" step="1" value="25" aria-label="목표 원가율 %"><em>%</em></span></label>
                 <label class="f" for="rev-round"><span>올림 단위</span><select id="rev-round" class="inp" aria-label="권장가 올림 단위"><option value="100">100원</option><option value="500">500원</option><option value="1000">1,000원</option></select></label>
@@ -901,6 +969,22 @@ a.btn{text-decoration:none}
           </div>
 
           <div class="col-right">
+            <!-- v6: 재료 인상 시뮬레이터 (원본 데이터는 그대로) -->
+            <div class="card sim-card" id="sim-card">
+              <h3 class="card-t">🧪 재료 인상 시뮬레이터</h3>
+              <p class="hint">재료가 오르면 어느 메뉴가 얼마나 아픈지 미리 봐요. <b>원래 발주·레시피 값은 그대로</b>예요.</p>
+              <div class="sim-ctl">
+                <label class="f" for="sim-target"><span>재료</span><select id="sim-target" class="inp" aria-label="인상할 재료"></select></label>
+                <div class="sim-pct" id="sim-pct" role="group" aria-label="인상률">
+                  <button class="sp-btn on" type="button" data-act="sim-pct" data-pct="0" aria-pressed="true">0%</button>
+                  <button class="sp-btn" type="button" data-act="sim-pct" data-pct="5" aria-pressed="false">+5%</button>
+                  <button class="sp-btn" type="button" data-act="sim-pct" data-pct="10" aria-pressed="false">+10%</button>
+                  <button class="sp-btn" type="button" data-act="sim-pct" data-pct="20" aria-pressed="false">+20%</button>
+                </div>
+              </div>
+              <div id="sim-result" aria-live="polite"></div>
+            </div>
+
             <!-- 단가 인상 감지 -->
             <div class="card alert-card" id="alert-card">
               <h3 class="card-t">📈 단가 인상 감지</h3>
@@ -971,7 +1055,7 @@ a.btn{text-decoration:none}
             </div>
 
             <div id="result-list" class="list"></div>
-            <p class="foot-note">※ 원가율 = 실원가 ÷ 판매가 · 과세 품목은 부가세 10%를 뺀 공급가액(금액 ÷ 1.1) 기준, 면세 품목은 입력 금액 그대로예요. · 월 예상 순이익은 임대료·인건비·카드수수료 제외 기준이에요.</p>
+            <p class="foot-note">※ 원가율 = 실원가 ÷ 판매가 · 과세 품목은 부가세 뺀 공급가액(금액 ÷ 1.1) 기준 · 월 예상 순이익은 임대료·인건비·카드수수료 제외</p>
           </div>
         </div>
       </section>
@@ -2002,7 +2086,7 @@ function normalizeState(o, forcedTab){
       var nm = String(x.name || '');
       return {id:x.id || uid(), name:nm, qty:num(x.qty),
         unit:['g','ml','개'].indexOf(x.unit) >= 0 ? x.unit : '개', amount:num(x.amount), spec:String(x.spec || ''),
-        cat:String(x.cat || '').trim() || clsOrder(nm), ex:!!x.ex, tax:(x.tax === 'taxable' ? 'taxable' : 'exempt')};
+        cat:String(x.cat || '').trim() || clsOrder(nm), ex:!!x.ex, pack:String(x.pack || ''), tax:(x.tax === 'taxable' ? 'taxable' : 'exempt')};
     }),
     menus: o.menus.filter(function(x){ return x && typeof x === 'object'; }).map(function(x){
       var nm = String(x.name || '');
@@ -3336,6 +3420,8 @@ function renderAll(){
   renderRevCard();
   renderSummary();
   renderExBanner();
+  renderDiag();
+  renderSim();
   renderSidebar();
   renderAlertCard();
   renderDeliverySettings();
@@ -3417,7 +3503,7 @@ function closeConfirm(){ confirmCb = null; $('#modal').hidden = true; }
 var qoCatTouched = false, qmCatTouched = false;
 function addOrderObj(o){
   var cat = String(o.cat || '').trim() || autoClassifyOrder(o.name);
-  state.orders.push({id:uid(), name:o.name, qty:o.qty, unit:o.unit, amount:o.amount, spec:o.spec || '', cat:cat, ex:!!o.ex, tax:(o.tax === 'taxable' ? 'taxable' : 'exempt')});
+  state.orders.push({id:uid(), name:o.name, qty:o.qty, unit:o.unit, amount:o.amount, spec:o.spec || '', cat:cat, ex:!!o.ex, pack:(o.pack || ''), tax:(o.tax === 'taxable' ? 'taxable' : 'exempt')});
   return state.orders[state.orders.length - 1];
 }
 
@@ -4056,6 +4142,13 @@ function bind(){
     else if(f === 'unit') o.unit = el.value;
     else if(f === 'amount') o.amount = Math.max(0, num(el.value));
     else return;
+    /* v6: 포장재 세트 예시가를 실제 발주 단가로 고치면 예시 표시를 뗌 */
+    if((f === 'amount' || f === 'qty') && o.ex && o.pack){
+      o.ex = false; o.pack = '';
+      var exDot = item.querySelector('.ex-dot'); if(exDot && exDot.parentNode) exDot.parentNode.removeChild(exDot);
+      var exTag = item.querySelector('.tag-ex'); if(exTag && exTag.parentNode) exTag.parentNode.removeChild(exTag);
+      renderExBanner();
+    }
     save();
     var rn = item.querySelector('[data-role="row-name"]'); if(rn) rn.textContent = o.name || '이름 없음';
     var ru = item.querySelector('[data-role="row-unit"]'); if(ru) ru.textContent = '₩' + fmtUnitPrice(orderUnitPrice(o)) + '/' + o.unit;
@@ -4459,6 +4552,195 @@ function bind(){
   });
 }
 
+/* ================= v6: 진단 배너 · 재료 인상 시뮬레이터 · 포장재 세트 ================= */
+function diagData(){
+  var comp = state.menus.map(function(m){ return {m:m, c:computeMenu(m)}; }).filter(function(x){ return x.c.computable; });
+  var deficit = comp.filter(function(x){ return x.c.margin < 0; });
+  var worst = null;
+  comp.forEach(function(x){ if(!worst || x.c.margin < worst.c.margin) worst = x; });
+  return {total:state.menus.length, comp:comp, deficit:deficit, worst:worst};
+}
+function renderDiag(){
+  var el = $('#diag-banner'); if(!el) return;
+  if(!state.menus.length){ el.hidden = true; el.dataset.mode = ''; el.dataset.menu = ''; return; }
+  var d = diagData();
+  el.hidden = false;
+  $('#diag-stats').innerHTML = '메뉴 <b>' + state.menus.length + '</b>개 · 적자 <b' + (d.deficit.length ? ' class="c"' : '') + '>' + d.deficit.length + '</b>개';
+  var pick = $('#diag-pick'), w = d.worst;
+  if(w){
+    var deg = w.c.margin < 0;
+    var label = deg ? '먼저 손볼 적자 메뉴 ' : (w.c.rate > state.targetRate + 0.0001 ? '먼저 손볼 메뉴 ' : '최저 마진 메뉴 ');
+    pick.className = 'db-pick' + (deg ? ' is-deg' : '');
+    pick.innerHTML = label + '<b>' + esc(w.m.name || '이름 없음') + '</b> · 원가율 ' + w.c.rate.toFixed(1) + '% · 마진 ' + (deg ? '-₩' : '₩') + fmt(Math.abs(w.c.margin));
+    el.dataset.mode = 'menu'; el.dataset.menu = w.m.id;
+  } else {
+    pick.className = 'db-pick';
+    pick.innerHTML = '아직 계산된 메뉴가 없어요 — 레시피에 재료를 넣으면 원가율이 나와요';
+    el.dataset.mode = 'recipe'; el.dataset.menu = '';
+  }
+}
+function gotoMenu(id){
+  var m = findMenu(id); if(!m) return;
+  ui.resInit = true;
+  ui.resCat[menuCatOf(m)] = true; ui.resItem[m.id] = true;
+  setTab(3);
+  renderResults();
+  var el = document.querySelector('#result-list article.res[data-id="' + m.id + '"]');
+  if(!el) return;
+  el.classList.add('is-focus');
+  try{ el.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ try{ el.scrollIntoView(); }catch(e2){} }
+  setTimeout(function(){ el.classList.remove('is-focus'); }, 1800);
+}
+
+var sim = {target:'all', pct:0};
+function simOrders(){
+  var seen = {}, out = [];
+  state.menus.forEach(function(m){
+    (m.ings || []).forEach(function(ing){
+      var o = resolveIng(ing); if(!(o && o.qty > 0)) return;
+      if(seen[o.id]) return; seen[o.id] = true; out.push(o);
+    });
+  });
+  return out;
+}
+function simMenu(m, targetId, pct){
+  var price = +m.price || 0, cost0 = 0, cost1 = 0, matched = 0;
+  (m.ings || []).forEach(function(ing){
+    var o = resolveIng(ing); if(!(o && o.qty > 0)) return;
+    var q = num(ing.qty) || 0, u = orderCostUnit(o);
+    cost0 += u * q;
+    cost1 += (targetId === 'all' || targetId === o.id) ? u * (1 + pct / 100) * q : u * q;
+    matched++;
+  });
+  return {price:price, cost0:cost0, cost1:cost1, matched:matched,
+    margin0:price - cost0, margin1:price - cost1,
+    rate0:price > 0 ? cost0 / price * 100 : 0, rate1:price > 0 ? cost1 / price * 100 : 0};
+}
+function simCompute(){
+  var used = simOrders();
+  var target = sim.target;
+  if(target !== 'all' && !used.some(function(o){ return o.id === target; })) target = sim.target = 'all';
+  var pct = +sim.pct || 0;
+  var rows = [];
+  state.menus.forEach(function(m){
+    if(target !== 'all'){
+      var uses = (m.ings || []).some(function(ing){ var o = resolveIng(ing); return !!(o && o.id === target && o.qty > 0 && num(ing.qty) > 0); });
+      if(!uses) return;
+    }
+    var r = simMenu(m, target, pct);
+    if(!(r.matched > 0) || !(r.price > 0)) return;
+    r.m = m; r.delta = r.cost1 - r.cost0;
+    r.flipped = r.margin0 >= 0 && r.margin1 < 0;
+    r.deficit1 = r.margin1 < 0;
+    rows.push(r);
+  });
+  rows.sort(function(a, b){ return (b.delta - a.delta) || (a.margin1 - b.margin1); });
+  return {target:target, pct:pct, rows:rows, order:(target === 'all' ? null : findOrder(target)),
+    flipped:rows.filter(function(r){ return r.flipped; }).length, maxDelta:rows.length ? rows[0].delta : 0};
+}
+function simRowHTML(x){
+  var badge = x.flipped ? '<span class="sim-badge deg">적자 전환</span>'
+    : (x.deficit1 ? '<span class="sim-badge deg">적자</span>'
+    : ((x.rate1 > state.targetRate + 0.0001 && x.rate0 <= state.targetRate + 0.0001) ? '<span class="sim-badge">목표 초과</span>' : ''));
+  return '<div class="sim-row' + (x.deficit1 ? ' is-deg' : '') + '" data-id="' + x.m.id + '" data-flip="' + (x.flipped ? '1' : '0') + '">' +
+    '<div class="sim-r1"><b>' + esc(x.m.name || '이름 없음') + '</b>' + badge + '</div>' +
+    '<div class="sim-figs">' +
+      '<span>원가 ₩' + fmt(x.cost0) + ' → <b>₩' + fmt(x.cost1) + '</b> (+₩' + fmt(Math.round(x.delta)) + ')</span>' +
+      '<span>마진 ' + (x.margin0 < 0 ? '-₩' + fmt(Math.abs(x.margin0)) : '₩' + fmt(x.margin0)) + ' → <b>' + (x.margin1 < 0 ? '-₩' + fmt(Math.abs(x.margin1)) : '₩' + fmt(x.margin1)) + '</b> (-₩' + fmt(Math.round(x.margin0 - x.margin1)) + ')</span>' +
+      '<span>원가율 ' + x.rate0.toFixed(1) + '% → <b>' + x.rate1.toFixed(1) + '%</b></span>' +
+    '</div>' +
+  '</div>';
+}
+function renderSim(){
+  var sel = $('#sim-target'); if(!sel) return;
+  var used = simOrders();
+  if(sim.target !== 'all' && !used.some(function(o){ return o.id === sim.target; })) sim.target = 'all';
+  sel.innerHTML = '<option value="all"' + (sim.target === 'all' ? ' selected' : '') + '>전체 재료</option>' +
+    used.map(function(o){
+      return '<option value="' + o.id + '"' + (sim.target === o.id ? ' selected' : '') + '>' + esc(o.name) + ' · ₩' + fmtUnitPrice(orderCostUnit(o)) + '/' + esc(o.unit) + '</option>';
+    }).join('');
+  $$('#sim-pct .sp-btn').forEach(function(b){
+    var on = num(b.dataset.pct) === (+sim.pct || 0);
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var box = $('#sim-result'); if(!box) return;
+  if(!(sim.pct > 0)){
+    box.innerHTML = '<p class="sim-empty">' + (used.length ? '인상률(+5% · +10% · +20%)을 누르면 영향받는 메뉴가 바로 나와요.' : '발주와 레시피가 연결된 메뉴가 있으면 여기에 영향이 나와요.') + '</p>';
+    return;
+  }
+  var r = simCompute();
+  if(!r.rows.length){ box.innerHTML = '<p class="sim-empty">이 재료를 쓰는 계산 가능한 메뉴가 없어요.</p>'; return; }
+  box.innerHTML = '<div class="sim-sum"><b>' + (r.order ? esc(r.order.name) : '전체 재료') + ' +' + fmtNum(r.pct) + '%</b>' +
+      '<span>영향 메뉴 ' + r.rows.length + '개 · 최대 +₩' + fmt(Math.round(r.maxDelta)) + (r.flipped ? ' · <em>적자 전환 ' + r.flipped + '개</em>' : '') + '</span></div>' +
+    '<div class="sim-table">' + r.rows.map(simRowHTML).join('') + '</div>';
+}
+
+var PACK_SETS = [
+  {id:'ice', icon:'🧊', name:'아이스 음료 세트', desc:'컵 · 뚜껑 · 빨대 · 홀더', items:[
+    {name:'아이스컵 16oz', qty:1000, unit:'개', amount:45000, spec:'1000개'},
+    {name:'아이스컵 뚜껑 16oz', qty:1000, unit:'개', amount:18000, spec:'1000개'},
+    {name:'빨대', qty:1000, unit:'개', amount:12000, spec:'1000개'},
+    {name:'컵 홀더', qty:500, unit:'개', amount:20000, spec:'500개'}
+  ]},
+  {id:'hot', icon:'☕', name:'핫 음료 세트', desc:'종이컵 · 뚜껑 · 홀더 · 스틱', items:[
+    {name:'종이컵 10oz', qty:500, unit:'개', amount:25000, spec:'500개'},
+    {name:'종이컵 뚜껑 10oz', qty:500, unit:'개', amount:15000, spec:'500개'},
+    {name:'컵 홀더', qty:500, unit:'개', amount:20000, spec:'500개'},
+    {name:'나무 스틱', qty:1000, unit:'개', amount:6000, spec:'1000개'}
+  ]},
+  {id:'dessert', icon:'🍰', name:'디저트 포장 세트', desc:'용기 · 뚜껑 · 스푼 · 상자', items:[
+    {name:'디저트컵 8oz', qty:200, unit:'개', amount:24000, spec:'200개'},
+    {name:'디저트컵 돔 뚜껑', qty:200, unit:'개', amount:12000, spec:'200개'},
+    {name:'디저트 스푼', qty:200, unit:'개', amount:8000, spec:'200개'},
+    {name:'케이크 상자', qty:50, unit:'개', amount:15000, spec:'50개'}
+  ]}
+];
+function renderPack(){
+  var box = $('#pack-btns'); if(!box) return;
+  box.innerHTML = PACK_SETS.map(function(p){
+    return '<button class="pack-btn" type="button" data-pack="' + p.id + '">' +
+      '<span class="pk-ic" aria-hidden="true">' + p.icon + '</span>' +
+      '<span class="pk-tx"><b>' + esc(p.name) + '</b><em>' + esc(p.desc) + ' · ' + p.items.length + '품목</em></span>' +
+      '<span class="pk-add" aria-hidden="true">＋</span></button>';
+  }).join('');
+}
+function addPackSet(id){
+  var p = null; PACK_SETS.forEach(function(x){ if(x.id === id) p = x; });
+  if(!p) return null;
+  var added = 0, skipped = 0;
+  p.items.forEach(function(it){
+    if(state.orders.some(function(o){ return normName(o.name) === normName(it.name); })){ skipped++; return; }
+    var o = addOrderObj({name:it.name, qty:it.qty, unit:it.unit, amount:it.amount, spec:it.spec, ex:true, pack:p.id, tax:'exempt'});
+    ui.orderCat[orderCatOf(o)] = true;
+    added++;
+  });
+  save(); renderAll();
+  if(added) toast(p.name + ' ' + added + '품목 추가 · 가격은 예시값이에요 — 실제 발주 단가로 고쳐 주세요' + (skipped ? ' (이미 있는 ' + skipped + '품목 건넜어)' : ''));
+  else toast('이미 발주 목록에 다 있어요' + (skipped ? ' (' + skipped + '품목)' : ''));
+  return {added:added, skipped:skipped};
+}
+
+function bindV6(){
+  var dm = $('#diag-main');
+  if(dm) dm.addEventListener('click', function(){
+    var el = $('#diag-banner');
+    if(el.dataset.mode === 'menu' && el.dataset.menu) gotoMenu(el.dataset.menu);
+    else if(el.dataset.mode === 'recipe') setTab(2);
+  });
+  var sel = $('#sim-target');
+  if(sel) sel.addEventListener('change', function(){ sim.target = sel.value || 'all'; renderSim(); });
+  var pct = $('#sim-pct');
+  if(pct) pct.addEventListener('click', function(e){
+    var b = e.target.closest('[data-act="sim-pct"]'); if(!b) return;
+    sim.pct = num(b.dataset.pct); renderSim();
+  });
+  var pack = $('#pack-btns');
+  if(pack) pack.addEventListener('click', function(e){
+    var b = e.target.closest('[data-pack]'); if(!b) return;
+    addPackSet(b.dataset.pack);
+  });
+}
+
 /* ================= 초기화 ================= */
 function fillCatSelect(sel, cats){
   var el = $(sel); if(!el) return;
@@ -4474,6 +4756,8 @@ function init(){
   fillQuickCats();
   applyPlaceholders(activePreset());
   bind();
+  bindV6();
+  renderPack();
   syncControls();
   setTab(state.tab || 1);
   var hm = /^#tab([1-4])$/.exec(location.hash || '');
@@ -4510,7 +4794,10 @@ window.__costnote = {
   renderDelivSource:renderDelivSource, SAMPLE_SETTLE_TEXT:SAMPLE_SETTLE_TEXT,
   getSettleResult:function(){ return settleResult; },
   isTaxable:isTaxable, orderCostUnit:orderCostUnit, supplyOf:supplyOf, vatOf:vatOf,
-  revPrice:revPrice, revUnit:revUnit, renderRevCard:renderRevCard, addOrderObj:addOrderObj, findMenu:findMenu
+  revPrice:revPrice, revUnit:revUnit, renderRevCard:renderRevCard, addOrderObj:addOrderObj, findMenu:findMenu,
+  diagData:diagData, renderDiag:renderDiag, gotoMenu:gotoMenu,
+  simCompute:simCompute, simMenu:simMenu, simOrders:simOrders, renderSim:renderSim, getSim:function(){ return sim; }, setSim:function(t, p){ sim.target = t || 'all'; sim.pct = +p || 0; },
+  PACK_SETS:PACK_SETS, addPackSet:addPackSet, renderPack:renderPack, orderCostUnit:orderCostUnit
 };
 })();
 </script>
